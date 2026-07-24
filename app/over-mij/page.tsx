@@ -16,7 +16,7 @@ export default function OverMijPage() {
 
       <section className="bg-cream pb-24 md:pb-32">
         <SlideImageText
-          src="/images/louelle-portrait.jpg"
+          src="/images/louelle-portrait.jpeg"
           alt="Louelle Jo-Ann Boot, oprichtster van Louén Juristenkantoor"
           imageSide="left"
           aspect="aspect-[3/4]"
