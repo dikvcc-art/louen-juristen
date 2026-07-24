@@ -10,7 +10,7 @@ export default function AboutPreview() {
   return (
     <section className="bg-cream py-24 md:py-32">
       <SlideImageText
-        src="/images/louelle-portrait.jpg"
+        src="/images/louelle-portrait.jpeg"
         alt="Louelle Jo-Ann Boot, oprichtster van Louén Juristenkantoor"
         imageSide="left"
         aspect="aspect-[3/4]"
