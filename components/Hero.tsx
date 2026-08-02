@@ -1,122 +1,97 @@
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import { hero, contactHref } from "@/lib/content";
+import { ArrowDown, ArrowRight } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-cream pt-28 pb-16 md:pt-36 md:pb-24">
-      <div className="absolute inset-0 grain opacity-40" />
-      <div className="absolute -left-1/4 top-0 h-[60vmax] w-[60vmax] rounded-full bg-[radial-gradient(circle,rgba(169,135,86,0.07)_0%,transparent_70%)]" />
-
-      <div className="relative mx-auto max-w-content px-6 md:px-10">
-        <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-14 lg:gap-20">
-          {/* Foto */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="order-1 md:order-2"
-          >
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] shadow-soft">
-              <Image
-                src="/images/logo-devices.jpg"
-                alt="Louén Juristenkantoor huisstijl"
-                fill
-                priority
-                sizes="(min-width: 768px) 45vw, 100vw"
-                className="object-cover"
-              />
-              <div className="pointer-events-none absolute -bottom-6 -left-6 h-32 w-32 rounded-full border border-gold/25" />
-            </div>
-          </motion.div>
-
-          {/* Tekst */}
-          <div className="order-2 md:order-1">
-            <motion.span
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="eyebrow text-gold"
-            >
-              Juridisch Advies &middot; Rotterdam
-            </motion.span>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-5 font-display text-[2.2rem] font-medium leading-[1.14] text-ink sm:text-5xl md:text-[3rem]"
-            >
-              {hero.title}
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 text-[1.05rem] leading-relaxed text-graphite"
-            >
-              {hero.subtitle}
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 space-y-4 text-[0.96rem] leading-relaxed text-graphite/90"
-            >
-              {hero.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </motion.div>
-
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.44, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-7 font-display text-lg italic text-ink/85"
-            >
-              {hero.tagline}
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center"
-            >
-              <a
-                href={contactHref}
-                target={contactHref.startsWith("http") ? "_blank" : undefined}
-                rel={contactHref.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="group inline-flex items-center gap-3 rounded-md border border-ink px-8 py-3.5 text-sm tracking-wide text-ink transition-all duration-300 ease-soft hover:bg-ink hover:text-cream"
-              >
-                Neem contact op
-                <ArrowRight
-                  size={15}
-                  strokeWidth={1.6}
-                  className="transition-transform duration-300 group-hover:translate-x-1"
-                />
-              </a>
-              <Link
-                href="/diensten"
-                className="group inline-flex items-center gap-2 text-sm tracking-wide text-graphite transition-colors duration-300 hover:text-gold"
-              >
-                Bekijk onze diensten
-                <ArrowRight
-                  size={15}
-                  strokeWidth={1.6}
-                  className="transition-transform duration-300 group-hover:translate-x-1"
-                />
-              </Link>
-            </motion.div>
-          </div>
-        </div>
+    <section
+      id="top"
+      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-cream"
+    >
+      {/* Achtergrond: rustige gelaagde gradient als placeholder voor sfeerbeeld */}
+      <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_120%_80%_at_50%_-10%,#EDE6DA_0%,#FAF7F2_55%)]" />
+        <div className="absolute inset-0 grain opacity-60" />
+        <div className="absolute left-1/2 top-1/2 h-[70vmax] w-[70vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(169,135,86,0.08)_0%,transparent_70%)]" />
+        <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-cream to-transparent" />
       </div>
+
+      <div className="relative z-10 mx-auto flex max-w-content flex-col items-center px-6 text-center">
+        <motion.span
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="eyebrow mb-8 text-gold"
+        >
+          Juridisch Advies &middot; Rotterdam
+        </motion.span>
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-8 font-display text-2xl tracking-wide text-ink/70 sm:text-3xl"
+        >
+          Lou&eacute;n Juristen
+        </motion.div>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-4xl font-display text-[2.6rem] font-medium leading-[1.12] text-ink sm:text-6xl md:text-[4.2rem]"
+        >
+          Helderheid en vertrouwen
+          <br className="hidden sm:block" /> in elk juridisch vraagstuk
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-8 max-w-xl text-balance text-[1.05rem] leading-relaxed text-graphite"
+        >
+          Lou&eacute;n Juristen begeleidt particulieren en ondernemers met
+          persoonlijk, deskundig advies &mdash; rustig, zorgvuldig en altijd
+          met uw belang voorop.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-12"
+        >
+          <a
+            href="#contact"
+            className="group inline-flex items-center gap-3 rounded-full bg-ink px-9 py-4 text-sm tracking-wide text-cream transition-all duration-300 ease-soft hover:bg-gold"
+          >
+            Neem contact op
+            <ArrowRight
+              size={16}
+              strokeWidth={1.5}
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </a>
+        </motion.div>
+      </div>
+
+      <motion.a
+        href="#over-ons"
+        aria-label="Scroll naar beneden"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 1.1 }}
+        className="absolute bottom-9 left-1/2 z-10 -translate-x-1/2 text-graphite/60 hover:text-gold transition-colors duration-300"
+      >
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <ArrowDown size={20} strokeWidth={1.3} />
+        </motion.div>
+      </motion.a>
     </section>
   );
 }
