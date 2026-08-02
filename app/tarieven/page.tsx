@@ -11,15 +11,12 @@ import {
   pricingNote,
   contactHref,
 } from "@/lib/content";
-
 export const metadata: Metadata = {
   title: "Tarieven",
   description: "Tarieven van Louén Juristenkantoor voor ondernemers.",
 };
-
 export default function TarievenPage() {
   const external = contactHref.startsWith("http");
-
   return (
     <>
       <PageHero
@@ -27,11 +24,9 @@ export default function TarievenPage() {
         title="Tarieven"
         intro="Heldere urenpakketten voor ondernemers, geldig gedurende 3 maanden."
       />
-
       <section className="bg-cream pb-10 md:pb-14">
         <div className="mx-auto max-w-content px-6 md:px-10">
           <SectionTitle eyebrow="Voor ondernemers" title="Kies het pakket dat bij je past" align="center" />
-
           <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-6 lg:gap-8">
             {pricingPackagesOndernemers.map((pkg, i) => (
               <PricingCard key={pkg.name} {...pkg} delay={i * 0.1} />
@@ -39,7 +34,6 @@ export default function TarievenPage() {
           </div>
         </div>
       </section>
-
       <section className="bg-cream pb-20 pt-6 md:pb-28 md:pt-10">
         <div className="mx-auto max-w-content px-6 md:px-10">
           <Reveal>
@@ -57,22 +51,12 @@ export default function TarievenPage() {
               <p className="mt-4 text-[0.9rem] leading-relaxed text-graphite border-t border-line pt-4">{pricingClosing}</p>
             </div>
           </Reveal>
-
           <Reveal delay={0.1}>
             <div className="mx-auto mt-14 max-w-xl text-center">
               <p className="text-[0.98rem] leading-relaxed text-graphite">{pricingNote}</p>
-              
-                href={contactHref}
-                target={external ? "_blank" : undefined}
-                rel={external ? "noopener noreferrer" : undefined}
-                className="group mt-8 inline-flex items-center gap-3 rounded-full bg-ink px-8 py-3.5 text-sm tracking-wide text-cream transition-all duration-300 ease-soft hover:bg-gold"
-              >
+              <a href={contactHref} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} className="group mt-8 inline-flex items-center gap-3 rounded-full bg-ink px-8 py-3.5 text-sm tracking-wide text-cream transition-all duration-300 ease-soft hover:bg-gold">
                 Neem contact op
-                <ArrowRight
-                  size={15}
-                  strokeWidth={1.6}
-                  className="transition-transform duration-300 group-hover:translate-x-1"
-                />
+                <ArrowRight size={15} strokeWidth={1.6} className="transition-transform duration-300 group-hover:translate-x-1" />
               </a>
             </div>
           </Reveal>
