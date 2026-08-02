@@ -9,7 +9,6 @@ import {
   hourlyRate,
   pricingClosing,
   pricingNote,
-  extraSupportNote,
   contactHref,
 } from "@/lib/content";
 
