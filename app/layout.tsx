@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -19,28 +22,28 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.louenjuristen.nl"),
   title: {
-    default: "Louén Juristen | Juridisch advies met persoonlijke aandacht",
-    template: "%s | Louén Juristen",
+    default: "Louén Juristenkantoor | Juridische ondersteuning met een persoonlijke aanpak",
+    template: "%s | Louén Juristenkantoor",
   },
   description:
-    "Louén Juristen biedt heldere, betrouwbare juridische begeleiding met een persoonlijke aanpak. Neem vrijblijvend contact op voor een kennismaking.",
+    "Heldere juridische oplossingen voor particulieren én ondernemers. Persoonlijk, betrokken en deskundig.",
   keywords: [
-    "Louén Juristen",
+    "Louén Juristenkantoor",
     "juridisch advies",
-    "jurist",
-    "rechtsbijstand",
-    "juridische ondersteuning",
+    "jurist Rotterdam",
+    "juridische ondersteuning particulieren",
+    "juridische ondersteuning ondernemers",
   ],
-  authors: [{ name: "Louén Juristen" }],
+  authors: [{ name: "Louén Juristenkantoor" }],
   icons: {
     icon: "/favicon.svg",
   },
   openGraph: {
-    title: "Louén Juristen | Juridisch advies met persoonlijke aandacht",
+    title: "Louén Juristenkantoor | Juridische ondersteuning met een persoonlijke aanpak",
     description:
-      "Heldere, betrouwbare juridische begeleiding met een persoonlijke aanpak. Neem vrijblijvend contact op voor een kennismaking.",
+      "Heldere juridische oplossingen voor particulieren én ondernemers. Persoonlijk, betrokken en deskundig.",
     url: "https://www.louenjuristen.nl",
-    siteName: "Louén Juristen",
+    siteName: "Louén Juristenkantoor",
     locale: "nl_NL",
     type: "website",
     images: [
@@ -48,14 +51,14 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Louén Juristen",
+        alt: "Louén Juristenkantoor",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Louén Juristen",
-    description: "Juridisch advies met persoonlijke aandacht.",
+    title: "Louén Juristenkantoor",
+    description: "Juridische ondersteuning met een persoonlijke aanpak.",
   },
   robots: {
     index: true,
@@ -71,7 +74,10 @@ export default function RootLayout({
   return (
     <html lang="nl" className={`${playfair.variable} ${inter.variable}`}>
       <body className="bg-cream text-ink font-body antialiased">
-        {children}
+        <Navbar />
+        <main>{children}</main>
+        <Footer />
+        <WhatsAppButton />
       </body>
     </html>
   );
