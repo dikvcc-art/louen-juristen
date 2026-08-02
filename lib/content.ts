@@ -176,59 +176,50 @@ export const pricingPackagesOndernemers = [
   {
     name: "Start",
     accent: "bronze" as const,
-    price: "€149,-",
-    period: "per maand (excl. btw)",
-    description: "Voor de ondernemer die af en toe juridisch advies nodig heeft.",
+    price: "€195,-",
+    period: "2 uur (excl. btw)",
+    description: "Voor ondernemers die af en toe juridische ondersteuning nodig hebben.",
     features: [
-      "Tot 2 uur juridisch advies per maand",
-      "Beantwoording van korte juridische vragen",
-      "Controle van eenvoudige documenten",
-      "Voorrang bij het inplannen van afspraken",
+      "Vrij te besteden aan alle juridische werkzaamheden",
+      "Geldig gedurende 3 maanden",
+      "Extra uren: €99 per uur",
     ],
   },
   {
-    name: "Plus",
+    name: "Groeipakket",
     accent: "silver" as const,
-    price: "€249,-",
-    period: "per maand (excl. btw)",
-    description: "Voor ondernemers die regelmatig juridische ondersteuning willen.",
+    price: "€475,-",
+    period: "5 uur (excl. btw)",
+    description: "Voor ondernemers die regelmatig juridisch advies nodig hebben.",
     features: [
-      "Tot 2 uur juridische ondersteuning per maand",
-      "Opstellen of beoordelen van brieven",
-      "Controle van overeenkomsten",
-      "Ondersteuning bij klachten en geschillen",
-      "Voorrang bij spoedvragen",
+      "Vrij te besteden aan alle juridische werkzaamheden",
+      "Geldig gedurende 3 maanden",
+      "Extra uren: €99 per uur",
     ],
   },
   {
     name: "Premium",
     accent: "gold" as const,
-    price: "€599,-",
-    period: "per maand (excl. btw)",
-    description: "Voor ondernemers die een vaste juridische partner zoeken.",
+    price: "€900,-",
+    period: "10 uur (excl. btw)",
+    description: "Voor ondernemers die behoefte hebben aan een vaste juridische sparringpartner.",
     features: [
-      "Tot 7 uur juridische ondersteuning per maand",
-      "Juridisch advies op maat",
-      "Opstellen en controleren van overeenkomsten",
-      "Ondersteuning bij correspondentie met klanten, leveranciers en instanties",
-      "Prioriteit bij spoedzaken",
-      "Periodiek juridisch overleg",
+      "Vrij te besteden aan alle juridische werkzaamheden",
+      "Prioriteit bij nieuwe opdrachten",
+      "Geldig gedurende 3 maanden",
+      "Extra uren: €99 per uur",
     ],
   },
 ];
-
-export const extraSupportNote =
-  "Extra juridische ondersteuning: €99,- per uur (excl. btw).";
-
 export const hourlyRate = {
   title: "Losse dienstverlening",
   label: "Uurtarief",
   price: "€99,- per uur (excl. btw)",
   description:
-    "Voor werkzaamheden die niet binnen een pakket vallen of wanneer je liever geen abonnement afsluit.",
+    "Voor werkzaamheden die niet binnen een pakket vallen of wanneer je liever geen pakket afneemt.",
 };
-
 export const pricingClosing =
+  "De uren zijn uitsluitend te besteden aan juridische werkzaamheden van Louén Juristenkantoor. Niet gebruikte uren vervallen na drie maanden en worden niet gerestitueerd. Werkzaamheden worden naar rato van de bestede tijd geregistreerd. Extra uren worden in rekening gebracht tegen het reguliere uurtarief van €99 per uur.";
   "Staat jouw vraag of situatie er niet tussen? Geen probleem. Ook maatwerk is mogelijk. Neem vrijblijvend contact op voor een passende offerte.";
 
 export const pricingNote =
