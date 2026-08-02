@@ -25,7 +25,7 @@ export default function TarievenPage() {
       <PageHero
         eyebrow="Tarieven"
         title="Tarieven"
-        intro="Heldere pakketten voor ondernemers, plus een uurtarief voor losse werkzaamheden."
+        intro="Heldere urenpakketten voor ondernemers, geldig gedurende 3 maanden."
       />
 
       <section className="bg-cream pb-10 md:pb-14">
@@ -37,12 +37,6 @@ export default function TarievenPage() {
               <PricingCard key={pkg.name} {...pkg} delay={i * 0.1} />
             ))}
           </div>
-
-          <Reveal delay={0.3}>
-            <p className="mx-auto mt-8 max-w-xl text-center text-[0.92rem] leading-relaxed text-graphite">
-              {extraSupportNote}
-            </p>
-          </Reveal>
         </div>
       </section>
 
@@ -60,14 +54,14 @@ export default function TarievenPage() {
               <p className="mt-4 text-[0.92rem] leading-relaxed text-graphite">
                 {hourlyRate.description}
               </p>
+              <p className="mt-4 text-[0.9rem] leading-relaxed text-graphite border-t border-line pt-4">{pricingClosing}</p>
             </div>
           </Reveal>
 
           <Reveal delay={0.1}>
             <div className="mx-auto mt-14 max-w-xl text-center">
               <p className="text-[0.98rem] leading-relaxed text-graphite">{pricingNote}</p>
-              <p className="mt-4 text-[0.98rem] leading-relaxed text-graphite">{pricingClosing}</p>
-              <a
+              
                 href={contactHref}
                 target={external ? "_blank" : undefined}
                 rel={external ? "noopener noreferrer" : undefined}
