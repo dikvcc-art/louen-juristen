@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useInView } from "framer-motion";
-import { useRef, ReactNode } from "react";
+import { motion } from "framer-motion";
+import { ReactNode } from "react";
 
 interface SlideImageTextProps {
   src: string;
@@ -19,18 +19,13 @@ export default function SlideImageText({
   aspect = "aspect-[3/2]",
   children,
 }: SlideImageTextProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
   const imageFirst = imageSide === "left";
 
   return (
-    <div
-      ref={ref}
-      className="mx-auto grid max-w-content grid-cols-1 items-center gap-12 px-6 md:grid-cols-2 md:gap-20 md:px-10"
-    >
+    <div className="mx-auto grid max-w-content grid-cols-1 items-center gap-12 px-6 md:grid-cols-2 md:gap-20 md:px-10">
       <motion.div
         initial={{ opacity: 0, x: imageFirst ? -56 : 56 }}
-        animate={inView ? { opacity: 1, x: 0 } : {}}
+        animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         className={imageFirst ? "md:order-1" : "md:order-2"}
       >
@@ -52,7 +47,7 @@ export default function SlideImageText({
 
       <motion.div
         initial={{ opacity: 0, x: imageFirst ? 56 : -56 }}
-        animate={inView ? { opacity: 1, x: 0 } : {}}
+        animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         className={imageFirst ? "md:order-2" : "md:order-1"}
       >

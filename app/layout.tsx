@@ -26,13 +26,15 @@ export const metadata: Metadata = {
     template: "%s | Louén Juristenkantoor",
   },
   description:
-    "Heldere juridische oplossingen voor particulieren én ondernemers. Persoonlijk, betrokken en deskundig.",
+    "Heldere juridische oplossingen voor particulieren, ondernemers en creators. Persoonlijk, betrokken en deskundig.",
   keywords: [
     "Louén Juristenkantoor",
     "juridisch advies",
+    "jurist Vlaardingen",
     "jurist Rotterdam",
     "juridische ondersteuning particulieren",
     "juridische ondersteuning ondernemers",
+    "juridische hulp creators",
   ],
   authors: [{ name: "Louén Juristenkantoor" }],
   icons: {
@@ -41,7 +43,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Louén Juristenkantoor | Juridische ondersteuning met een persoonlijke aanpak",
     description:
-      "Heldere juridische oplossingen voor particulieren én ondernemers. Persoonlijk, betrokken en deskundig.",
+      "Heldere juridische oplossingen voor particulieren, ondernemers en creators. Persoonlijk, betrokken en deskundig.",
     url: "https://www.louenjuristen.nl",
     siteName: "Louén Juristenkantoor",
     locale: "nl_NL",

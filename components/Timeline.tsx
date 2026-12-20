@@ -8,7 +8,7 @@ export default function Timeline() {
   return (
     <section id="werkwijze" className="bg-cream py-24 md:py-32">
       <div className="mx-auto max-w-content px-6 md:px-10">
-        <SectionTitle eyebrow="Werkwijze" title="Zo werken wij" align="center" />
+        <SectionTitle eyebrow="Werkwijze" title="Zo werk ik" align="center" />
 
         <div className="relative mt-20">
           {/* verbindingslijn */}

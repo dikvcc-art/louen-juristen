@@ -19,12 +19,12 @@ export default function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="order-1 md:order-2"
+            className="order-2"
           >
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] shadow-soft">
               <Image
-                src="/images/logo-devices.jpg"
-                alt="Louén Juristenkantoor huisstijl"
+                src="/images/hero-blazer-ipad.jpg"
+                alt="Louelle Jo-Ann Boot met de LOUÉN-iPad onder de arm"
                 fill
                 priority
                 sizes="(min-width: 768px) 45vw, 100vw"
@@ -35,14 +35,14 @@ export default function Hero() {
           </motion.div>
 
           {/* Tekst */}
-          <div className="order-2 md:order-1">
+          <div className="order-1">
             <motion.span
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="eyebrow text-gold"
             >
-              Juridisch Advies &middot; Rotterdam
+              {hero.eyebrow}
             </motion.span>
 
             <motion.h1
@@ -67,11 +67,9 @@ export default function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 space-y-4 text-[0.96rem] leading-relaxed text-graphite/90"
+              className="mt-6 text-[0.96rem] leading-relaxed text-graphite/90"
             >
-              {hero.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
+              <p>{hero.intro}</p>
             </motion.div>
 
             <motion.p

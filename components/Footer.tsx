@@ -1,6 +1,14 @@
 import Link from "next/link";
 import { Instagram, Linkedin, Mail } from "lucide-react";
-import { footerLinks, legalLinks, footerTagline, copyrightText, socialLinks, contactMethods } from "@/lib/content";
+import {
+  footerLinks,
+  legalLinks,
+  footerTagline,
+  copyrightText,
+  socialLinks,
+  contactMethods,
+  company,
+} from "@/lib/content";
 
 const footerEmail = contactMethods.find((m) => m.label === "E-mail")?.value ?? "";
 
@@ -84,7 +92,15 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 border-t border-cream/10 pt-8">
-          <p className="text-xs text-cream/30">{copyrightText}</p>
+          <div className="flex flex-wrap gap-x-6 gap-y-1.5 text-xs text-cream/40">
+            <span>{company.naam}</span>
+            <span>{company.adres}</span>
+            <span>KvK: {company.kvkNummer}</span>
+            <span>Btw: {company.btwNummer}</span>
+            <span>{company.email}</span>
+            <span>{company.telefoon}</span>
+          </div>
+          <p className="mt-4 text-xs text-cream/30">{copyrightText}</p>
         </div>
       </div>
     </footer>

@@ -26,7 +26,7 @@ export default function PrivacyverklaringPage() {
               <LegalDownloadLink href="/documents/privacyverklaring-louen.pdf" />
 
               <LegalMeta
-                lines={["Louén Juristenkantoor", "Versie 1.0", "Laatst bijgewerkt: 23 juli 2026"]}
+                lines={["Louén Juristenkantoor", "Versie 1.1", "Laatst bijgewerkt: 1 januari 2027"]}
               />
 
               <LegalSection heading="1. Inleiding">
@@ -49,11 +49,12 @@ export default function PrivacyverklaringPage() {
                   label="Louén Juristenkantoor"
                   rows={[
                     { key: "Oprichtster", value: "Louelle Jo-Ann Boot" },
-                    { key: "Vestigingsplaats", value: "Rotterdam" },
+                    { key: "Adres", value: "Sportlaan 61, 3135 GS Vlaardingen" },
                     { key: "E-mailadres", value: "info@louenjuristen.nl" },
                     { key: "Telefoon", value: "+31 6 38970314" },
                     { key: "Website", value: "www.louenjuristen.nl" },
-                    { key: "KvK-nummer", value: "volgt" },
+                    { key: "KvK-nummer", value: "42122671" },
+                    { key: "Btw-identificatienummer", value: "NL005511949B78" },
                   ]}
                 />
               </LegalSection>
@@ -121,11 +122,7 @@ export default function PrivacyverklaringPage() {
                   Voor administratieve gegevens geldt in beginsel de fiscale bewaarplicht van
                   zeven jaar, tenzij een langere wettelijke bewaartermijn van toepassing is.
                 </p>
-                <p>
-                  Dossiers worden bewaard zolang dit noodzakelijk is voor een zorgvuldige
-                  dienstverlening en het kunnen beantwoorden van eventuele vragen of
-                  geschillen.
-                </p>
+                <p>Dossiers worden vijf jaar na het einde van de opdracht bewaard.</p>
               </LegalSection>
 
               <LegalSection heading="7. Verstrekking aan derden">
@@ -190,6 +187,11 @@ export default function PrivacyverklaringPage() {
                   hierover geïnformeerd en wordt &ndash; indien wettelijk vereist &ndash;
                   vooraf toestemming gevraagd.
                 </p>
+                <p>
+                  Op de website is een koppeling met het Instagram-account van Louén
+                  Juristenkantoor (@louen.juristen) opgenomen om recente berichten te tonen. Meer
+                  informatie hierover staat in de cookieverklaring.
+                </p>
               </LegalSection>
 
               <LegalSection heading="11. Links naar andere websites">
@@ -225,10 +227,11 @@ export default function PrivacyverklaringPage() {
                 <LegalInfoCard
                   label="Louén Juristenkantoor"
                   rows={[
-                    { key: "Vestigingsplaats", value: "Rotterdam" },
+                    { key: "Adres", value: "Sportlaan 61, 3135 GS Vlaardingen" },
                     { key: "E-mail", value: "info@louenjuristen.nl" },
                     { key: "Telefoon", value: "+31 6 38970314" },
                     { key: "Website", value: "www.louenjuristen.nl" },
+                    { key: "KvK-nummer", value: "42122671" },
                   ]}
                 />
               </LegalSection>

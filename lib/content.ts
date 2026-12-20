@@ -6,19 +6,45 @@
 
 export const siteName = "Louén Juristenkantoor";
 
+// Bedrijfsgegevens — op één plek, zodat ze overal (footer, juridische
+// pagina's, metadata) consistent zijn.
+export const company = {
+  naam: "LOUÉN Juristenkantoor",
+  eigenaar: "Louelle Jo-Ann Boot",
+  adres: "Sportlaan 61, 3135 GS Vlaardingen",
+  kvkNummer: "42122671",
+  btwNummer: "NL005511949B78",
+  email: "info@louenjuristen.nl",
+  telefoon: "+31 6 38970314",
+  instagramHandle: "@louen.juristen",
+  website: "www.louenjuristen.nl",
+};
+
+// Alle navigatielinks (wordt gebruikt in het mobiele menu, waar Home en
+// Contact wél blijven staan).
 export const navLinks = [
   { label: "Home", href: "/" },
   { label: "Diensten", href: "/diensten" },
-  { label: "Voor ondernemers", href: "/voor-ondernemers" },
   { label: "Voor particulieren", href: "/voor-particulieren" },
+  { label: "Voor ondernemers", href: "/voor-ondernemers" },
+  { label: "Voor creators", href: "/voor-creators" },
   { label: "Tarieven", href: "/tarieven" },
   { label: "Over mij", href: "/over-mij" },
   { label: "Contact", href: "/contact" },
 ];
 
+// Desktop-menubalk: Home en Contact staan hier niet in (logo linkt al naar
+// Home, en "Neem contact op" is de aparte knop ernaast).
+export const desktopNavLinks = navLinks.filter(
+  (link) => link.href !== "/" && link.href !== "/contact"
+);
+
 export const footerLinks = [
   { label: "Home", href: "/" },
   { label: "Diensten", href: "/diensten" },
+  { label: "Voor particulieren", href: "/voor-particulieren" },
+  { label: "Voor ondernemers", href: "/voor-ondernemers" },
+  { label: "Voor creators", href: "/voor-creators" },
   { label: "Tarieven", href: "/tarieven" },
   { label: "Werkwijze", href: "/#werkwijze" },
   { label: "Over mij", href: "/over-mij" },
@@ -34,19 +60,19 @@ export const legalLinks = [
 ];
 
 export const hero = {
+  eyebrow: "Juridisch advies · Vlaardingen en regio Rotterdam",
   title: "Juridische ondersteuning met een persoonlijke aanpak",
-  subtitle: "Heldere juridische oplossingen voor particulieren én ondernemers.",
-  paragraphs: [
-    "Welkom bij Louén Juristenkantoor. Wij bieden laagdrempelige, professionele juridische ondersteuning waarbij persoonlijk contact en duidelijke communicatie centraal staan. Of je nu als particulier een juridisch vraagstuk hebt of als ondernemer behoefte hebt aan praktische ondersteuning, wij denken met je mee en zoeken naar een passende oplossing.",
-    "Wij geloven dat juridische hulp niet ingewikkeld of onbereikbaar hoeft te zijn. Daarom nemen wij de tijd om jouw situatie zorgvuldig te beoordelen en geven wij advies in begrijpelijke taal. Zo weet je altijd waar je aan toe bent.",
-  ],
+  subtitle:
+    "Heldere juridische oplossingen voor particulieren, ondernemers en creators.",
+  intro:
+    "Juridische hulp hoeft niet ingewikkeld te zijn. Ik neem de tijd voor jouw situatie, leg in gewone taal uit wat je mogelijkheden zijn en spreek de kosten vooraf met je af.",
   tagline: "Persoonlijk. Betrokken. Deskundig.",
 };
 
 export const whyChoosePoints = [
   "Persoonlijke begeleiding van begin tot eind",
   "Heldere communicatie zonder ingewikkeld juridisch taalgebruik",
-  "Juridische ondersteuning voor zowel particulieren als ondernemers",
+  "Voor particulieren, ondernemers en creators",
   "Transparante tarieven en duidelijke afspraken",
   "Snelle en betrokken dienstverlening",
   "Praktische oplossingen die aansluiten bij jouw situatie",
@@ -71,15 +97,29 @@ export const servicesOndernemers = [
   "Ondersteuning bij correspondentie",
   "Incassotrajecten",
   "Juridische ondersteuning op afstand",
-  "Praktische ondersteuning voor het MKB",
+  "Personeel",
+];
+
+export const servicesCreators = [
+  "Samenwerkingscontract controleren",
+  "Eigen overeenkomst",
+  "Gebruik van jouw content",
+  "Exclusiviteit",
+  "Onbetaalde facturen",
+  "Content zonder toestemming gebruikt",
+  "Reclameregels",
+  "Management en bureaus",
 ];
 
 export const aboutText = {
   paragraphs: [
     "Mijn naam is Louelle Jo-Ann Boot, oprichtster van Louén Juristenkantoor.",
-    "Met ervaring binnen de juridische praktijk, waaronder werkzaamheden bij een advocatenkantoor, de Rechtbank Rotterdam en het Hof van Discipline, help ik particulieren en ondernemers bij uiteenlopende juridische vraagstukken. Mijn werkwijze kenmerkt zich door betrokkenheid, duidelijke communicatie en een praktische aanpak. Ik vind het belangrijk dat cliënten zich gehoord voelen en precies weten waar zij aan toe zijn.",
+    "Met ervaring binnen de juridische praktijk, waaronder werkzaamheden bij een advocatenkantoor, de Rechtbank Rotterdam en het Hof van Discipline, help ik particulieren, ondernemers en creators bij uiteenlopende juridische vraagstukken. Mijn werkwijze kenmerkt zich door betrokkenheid, duidelijke communicatie en een praktische aanpak. Ik vind het belangrijk dat cliënten zich gehoord voelen en precies weten waar zij aan toe zijn.",
     "Juridische ondersteuning moet toegankelijk zijn. Daarom neem ik de tijd om jouw situatie zorgvuldig te bekijken en samen te zoeken naar een passende oplossing.",
   ],
+  // Tekst voor de tekst-only sectie "Mijn aanpak" op de homepage (geen foto).
+  aanpak:
+    "Juridische ondersteuning moet toegankelijk zijn. Daarom neem ik de tijd om jouw situatie zorgvuldig te bekijken en samen te zoeken naar een passende oplossing.",
 };
 
 export const workSteps = [
@@ -91,7 +131,7 @@ export const workSteps = [
   {
     number: "2",
     title: "Beoordeling",
-    description: "Wij bekijken jouw vraag en bespreken de juridische mogelijkheden.",
+    description: "Ik bekijk je vraag en bespreek de juridische mogelijkheden met je.",
   },
   {
     number: "3",
@@ -101,7 +141,7 @@ export const workSteps = [
   {
     number: "4",
     title: "Uitvoering",
-    description: "Wij gaan zorgvuldig aan de slag en houden je op de hoogte.",
+    description: "Ik ga aan de slag en houd je op de hoogte.",
   },
   {
     number: "5",
@@ -112,13 +152,14 @@ export const workSteps = [
 
 export const cta = {
   title: "Klaar om de volgende stap te zetten?",
-  text: "Heb je een juridische vraag of ben je op zoek naar ondersteuning voor jouw onderneming? Neem gerust contact op. Wij denken graag met je mee.",
+  text: "Heb je een juridische vraag, als particulier, ondernemer of creator? Neem gerust contact op. Ik denk graag met je mee.",
   button: "Neem contact op",
 };
 
 export const contactMethods = [
   { label: "WhatsApp", value: "+31 6 38970314" },
   { label: "Instagram", value: "@louen.juristen" },
+  { label: "LinkedIn", value: "Louelle Jo-Ann Boot" },
   { label: "E-mail", value: "info@louenjuristen.nl" },
 ];
 
@@ -127,12 +168,14 @@ export const socialLinks = {
   linkedin: "https://www.linkedin.com/in/louelleboot/",
 };
 
-// LET OP: onderstaande dienstomschrijvingen zijn door AI geschreven,
-// algemene concept-teksten — geen juridisch gecontroleerde inhoud.
-// Laat deze door Louelle nalezen/aanpassen voordat de site definitief live gaat.
+// LET OP: onderstaande dienstomschrijvingen voor particulieren/ondernemers
+// zijn deels door AI geschreven, algemene concept-teksten — geen juridisch
+// gecontroleerde inhoud. Laat deze door Louelle nalezen/aanpassen.
+// De omschrijvingen bij "servicesCreators" zijn wél letterlijk door de
+// klant aangeleverd.
 export const serviceDescriptions: Record<string, string> = {
   "Juridisch advies":
-    "Heldere uitleg van je juridische situatie en de mogelijke vervolgstappen, afgestemd op jouw persoonlijke omstandigheden.",
+    "Heldere uitleg van de juridische situatie en de mogelijke vervolgstappen, afgestemd op jouw onderneming.",
   "Opstellen en beoordelen van brieven":
     "Zorgvuldig opgestelde of grondig gecontroleerde brieven, zodat je boodschap juridisch correct en begrijpelijk overkomt.",
   "Bezwaar- en klachtprocedures":
@@ -150,7 +193,7 @@ export const serviceDescriptions: Record<string, string> = {
   "Algemene voorwaarden":
     "Op maat gemaakte of gecontroleerde algemene voorwaarden die aansluiten bij jouw bedrijfsvoering.",
   "Contracten opstellen en beoordelen":
-    "Heldere, waterdichte contracten voor samenwerkingen, leveringen of opdrachten.",
+    "Heldere contracten voor samenwerkingen, leveringen of opdrachten.",
   "Klachtenafhandeling":
     "Ondersteuning bij het zorgvuldig en professioneel afhandelen van klachten van klanten of partners.",
   "Ondersteuning bij correspondentie":
@@ -159,18 +202,35 @@ export const serviceDescriptions: Record<string, string> = {
     "Begeleiding bij het incasseren van openstaande facturen, van eerste aanmaning tot afhandeling.",
   "Juridische ondersteuning op afstand":
     "Flexibele juridische ondersteuning, ook wanneer persoonlijk contact niet nodig of mogelijk is.",
-  "Praktische ondersteuning voor het MKB":
-    "Toegankelijke juridische hulp die is afgestemd op de schaal en behoeften van het MKB.",
+  "Personeel":
+    "Hulp bij arbeidsovereenkomsten, waarschuwingen, huisregels en werkafspraken, bijvoorbeeld in de horeca.",
+  // Creators — letterlijk aangeleverde tekst van de klant.
+  "Samenwerkingscontract controleren":
+    "Ik lees het contract van het merk of bureau en leg uit waar je aan vastzit, voordat je tekent.",
+  "Eigen overeenkomst":
+    "Een overeenkomst die je zelf naar opdrachtgevers stuurt, met duidelijke afspraken over vergoeding, planning en correctierondes.",
+  "Gebruik van jouw content":
+    "Afspraken over waar, hoe lang en waarvoor een merk jouw foto's en video's mag gebruiken, ook in advertenties.",
+  "Exclusiviteit":
+    "Beoordelen of een exclusiviteitsafspraak redelijk is en welke andere samenwerkingen je daardoor misloopt.",
+  "Onbetaalde facturen":
+    "Van herinnering en aanmaning tot een incassotraject.",
+  "Content zonder toestemming gebruikt":
+    "Een brief aan degene die jouw beeld of video zonder toestemming gebruikt.",
+  "Reclameregels":
+    "Uitleg over wat je bij een samenwerking, gift of kortingscode moet vermelden.",
+  "Management en bureaus":
+    "Controle van je contract met een manager of bureau: commissie, looptijd en opzeggen.",
 };
 
-// Vul hier het echte WhatsApp-nummer in (internationaal formaat, zonder + of 00,
-// bv. "31612345678"). Zolang dit leeg is linkt de knop nergens naartoe.
+// Vul hier het echte WhatsApp-nummer in (internationaal formaat, zonder + of
+// 00, bv. "31612345678"). Dit is alleen nog voor de zwevende groene
+// WhatsApp-knop rechtsonder — alle "Neem contact op"-knoppen linken naar de
+// contactpagina (zie contactHref hieronder).
 export const whatsappNumber = "31638970314";
 
-// Wordt gebruikt door alle "Neem contact op"-knoppen op de site: zolang er een
-// WhatsApp-nummer is ingevuld, openen ze direct een WhatsApp-chat. Is het
-// nummer leeg, dan valt de knop terug op de contactpagina.
-export const contactHref = whatsappNumber ? `https://wa.me/${whatsappNumber}` : "/contact";
+// Alle "Neem contact op"-knoppen op de site linken naar de contactpagina.
+export const contactHref = "/contact";
 
 export const pricingPackagesOndernemers = [
   {
@@ -211,6 +271,7 @@ export const pricingPackagesOndernemers = [
     ],
   },
 ];
+
 export const hourlyRate = {
   title: "Losse dienstverlening",
   label: "Uurtarief",
@@ -218,9 +279,54 @@ export const hourlyRate = {
   description:
     "Voor werkzaamheden die niet binnen een pakket vallen of wanneer je liever geen pakket afneemt.",
 };
+
 export const pricingClosing =
   "De uren zijn uitsluitend te besteden aan juridische werkzaamheden van Louén Juristenkantoor. Niet gebruikte uren vervallen na drie maanden en worden niet gerestitueerd. Werkzaamheden worden naar rato van de bestede tijd geregistreerd. Extra uren worden in rekening gebracht tegen het reguliere uurtarief van €99 per uur.";
-  "Staat jouw vraag of situatie er niet tussen? Geen probleem. Ook maatwerk is mogelijk. Neem vrijblijvend contact op voor een passende offerte.";
+
+// Tarieven voor particulieren: enkel uurtarief, geen pakketten.
+export const pricingParticulieren = {
+  price: "€119,79 per uur",
+  description:
+    "Inclusief 21% btw. Vooraf krijg je een duidelijke prijsafspraak.",
+};
+
+// Tarieven voor creators: vier vaste kaarten.
+export const pricingPackagesCreators = [
+  {
+    name: "Check",
+    accent: "neutral" as const,
+    priceExcl: "€125",
+    priceIncl: "€151,25",
+    description:
+      "Controle van één samenwerkingscontract tot 10 pagina's, met uitleg in gewone taal en voorstellen voor aanpassing.",
+  },
+  {
+    name: "Basis",
+    accent: "neutral" as const,
+    priceExcl: "€395",
+    priceIncl: "€477,95",
+    description:
+      "Een eigen overeenkomst op maat voor je samenwerkingen, inclusief afspraken over het gebruik van je content en één aanpassingsronde.",
+  },
+  {
+    name: "Compleet",
+    accent: "gold" as const,
+    priceExcl: "€595",
+    priceIncl: "€719,95",
+    description:
+      "Pakket Basis plus twee keer een Check, te gebruiken binnen 3 maanden.",
+  },
+  {
+    name: "Aanmaning",
+    accent: "neutral" as const,
+    priceExcl: "€75",
+    priceIncl: "€90,75",
+    description: "Brief aan een merk of bureau dat je factuur niet betaalt.",
+  },
+];
+
+export const pricingCreatorsClosing =
+  "Langere contracten en onderhandelingen met het merk gaan op basis van €99 per uur, exclusief btw. Je krijgt vooraf een prijs.";
 
 export const pricingNote =
   "Vooraf worden duidelijke afspraken gemaakt over de werkzaamheden en de kosten.";
@@ -230,6 +336,15 @@ export const placeholderPricing = "[Definitieve tarieven volgen]";
 export const placeholderLegal = "[Definitieve juridische tekst volgt]";
 
 export const footerTagline =
-  "Persoonlijke juridische ondersteuning voor particulieren en ondernemers.";
+  "Persoonlijke juridische ondersteuning voor particulieren, ondernemers en creators.";
 
-export const copyrightText = "© 2026 Louén Juristenkantoor. Alle rechten voorbehouden.";
+export const copyrightText = "© 2027 Louén Juristenkantoor. Alle rechten voorbehouden.";
+
+// Instagram-etalage op de homepage. Zolang er geen live koppeling met de
+// Instagram Graph API is (zie components/InstagramShowcase.tsx), tonen we
+// een nette, statische selectie van foto's als nette tussenoplossing.
+export const instagramShowcase = {
+  heading: "Volg LOUÉN op Instagram",
+  button: "Bekijk @louen.juristen",
+  handle: company.instagramHandle,
+};

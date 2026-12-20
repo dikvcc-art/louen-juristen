@@ -22,8 +22,8 @@ export default function VoorOndernemersPage() {
 
       <section className="bg-cream pb-14 pt-2 md:py-20">
         <SlideImageText
-          src="/images/about-desk.jpg"
-          alt="Rustige werkplek van Louén Juristenkantoor"
+          src="/images/over-louen-buiten.jpg"
+          alt="Louelle Jo-Ann Boot buiten met de LOUÉN-iPad"
           imageSide="right"
         >
           <span className="eyebrow text-gold">Praktisch &amp; toegankelijk</span>

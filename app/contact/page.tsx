@@ -6,7 +6,7 @@ import ContactForm from "@/components/ContactForm";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Neem contact op met Louén Juristenkantoor via WhatsApp, Instagram, e-mail of het contactformulier.",
+    "Neem contact op met Louén Juristenkantoor via WhatsApp, Instagram, LinkedIn, e-mail of het contactformulier.",
 };
 
 export default function ContactPage() {

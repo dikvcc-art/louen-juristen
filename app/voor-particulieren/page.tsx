@@ -22,9 +22,10 @@ export default function VoorParticulierenPage() {
 
       <section className="bg-cream pb-14 pt-2 md:py-20">
         <SlideImageText
-          src="/images/over-mij-desk.jpg"
-          alt="Rustige werkplek van Louén Juristenkantoor"
+          src="/images/particulieren-visitekaartje.jpg"
+          alt="Visitekaartje van Louén Juristenkantoor"
           imageSide="right"
+          aspect="aspect-square"
         >
           <span className="eyebrow text-gold">Persoonlijk &amp; toegankelijk</span>
           <p className="mt-5 font-display text-2xl leading-snug text-ink sm:text-3xl">

@@ -1,25 +1,27 @@
 "use client";
 
 import Reveal from "./Reveal";
-import { MessageCircle, Instagram, Mail, ArrowUpRight } from "lucide-react";
+import { MessageCircle, Instagram, Linkedin, Mail, ArrowUpRight } from "lucide-react";
 import { contactMethods, whatsappNumber, socialLinks } from "@/lib/content";
 
 const icons = {
   WhatsApp: MessageCircle,
   Instagram: Instagram,
+  LinkedIn: Linkedin,
   "E-mail": Mail,
 };
 
 const hrefFor = (label: string, value: string) => {
   if (label === "WhatsApp" && whatsappNumber) return `https://wa.me/${whatsappNumber}`;
   if (label === "Instagram" && socialLinks.instagram) return socialLinks.instagram;
+  if (label === "LinkedIn" && socialLinks.linkedin) return socialLinks.linkedin;
   if (label === "E-mail" && value && !value.startsWith("[")) return `mailto:${value}`;
   return null;
 };
 
 export default function ContactMethods() {
   return (
-    <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {contactMethods.map((method, i) => {
         const Icon = icons[method.label as keyof typeof icons];
         const href = hrefFor(method.label, method.value);

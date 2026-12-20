@@ -16,10 +16,10 @@ export default function OverMijPage() {
 
       <section className="bg-cream pb-24 md:pb-32">
         <SlideImageText
-          src="/images/louelle-portrait.jpeg"
-          alt="Louelle Jo-Ann Boot, oprichtster van Louén Juristenkantoor"
+          src="/images/over-mij-taart.jpg"
+          alt="Taart ter ere van de lancering van Louén Juristenkantoor"
           imageSide="left"
-          aspect="aspect-[3/4]"
+          aspect="aspect-[4/5]"
         >
           <div className="space-y-5 text-graphite leading-relaxed">
             {aboutText.paragraphs.map((p) => (

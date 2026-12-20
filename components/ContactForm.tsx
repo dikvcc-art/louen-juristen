@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import Link from "next/link";
 import { Send, Check } from "lucide-react";
 import Reveal from "./Reveal";
 
@@ -58,6 +59,19 @@ export default function ContactForm() {
             <input id="telefoon" name="telefoon" type="tel" className={fieldClasses} />
           </div>
           <div className="sm:col-span-1">
+            <label htmlFor="type" className="mb-2 block text-sm text-graphite">
+              Ik ben een
+            </label>
+            <select id="type" name="type" required defaultValue="" className={fieldClasses}>
+              <option value="" disabled>
+                Maak een keuze
+              </option>
+              <option value="particulier">Particulier</option>
+              <option value="ondernemer">Ondernemer</option>
+              <option value="creator">Creator</option>
+            </select>
+          </div>
+          <div className="sm:col-span-2">
             <label htmlFor="onderwerp" className="mb-2 block text-sm text-graphite">
               Onderwerp
             </label>
@@ -88,6 +102,14 @@ export default function ContactForm() {
             className="transition-transform duration-300 group-hover:translate-x-1"
           />
         </button>
+
+        <p className="mt-5 text-[0.82rem] text-graphite/60">
+          Door dit formulier te versturen ga je akkoord met de{" "}
+          <Link href="/privacyverklaring" className="underline underline-offset-2 hover:text-gold">
+            privacyverklaring
+          </Link>
+          .
+        </p>
       </form>
     </Reveal>
   );

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
-import { LegalDownloadLink } from "@/components/LegalContent";
+import { LegalDownloadLink, LegalMeta, LegalInfoCard } from "@/components/LegalContent";
 
 export const metadata: Metadata = {
   title: "Algemene Voorwaarden",
@@ -30,9 +30,7 @@ function Article({
 }
 
 function OL({ children }: { children: React.ReactNode }) {
-  return (
-    <ol className="list-decimal space-y-3 pl-5 marker:text-graphite/50">{children}</ol>
-  );
+  return <ol className="list-decimal space-y-3 pl-5 marker:text-graphite/50">{children}</ol>;
 }
 
 function SubOL({ children }: { children: React.ReactNode }) {
@@ -54,135 +52,116 @@ export default function AlgemeneVoorwaardenPage() {
             <div className="mx-auto max-w-3xl">
               <LegalDownloadLink href="/documents/algemene-voorwaarden-louen.pdf" />
 
-              <div className="mb-14 flex flex-wrap gap-x-8 gap-y-2 text-sm text-graphite/70">
-                <p>Louén Juristenkantoor</p>
-                <p>Versie: 1.0</p>
-                <p>Datum: 23 juli 2026</p>
-              </div>
+              <LegalMeta
+                lines={["Louén Juristenkantoor", "Versie 2.0", "Geldig vanaf 1 januari 2027"]}
+              />
 
               <Article number={1} title="Definities">
-                <p>In deze algemene voorwaarden wordt verstaan onder:</p>
-                <dl className="space-y-4">
-                  <div>
-                    <dt className="font-medium text-ink">Louén Juristenkantoor</dt>
-                    <dd>
-                      de eenmanszaak van Louelle Jo-Ann Boot, gevestigd te Rotterdam en
-                      handelend onder de naam Louén Juristenkantoor.
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-medium text-ink">Opdrachtgever</dt>
-                    <dd>
-                      iedere natuurlijke persoon, rechtspersoon of andere organisatie die een
-                      overeenkomst aangaat met Louén Juristenkantoor of aan wie een offerte is
-                      uitgebracht.
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-medium text-ink">Overeenkomst</dt>
-                    <dd>
-                      iedere overeenkomst van opdracht als bedoeld in artikel 7:400 van het
-                      Burgerlijk Wetboek, alsmede iedere aanvullende of vervolgopdracht tussen
-                      Louén Juristenkantoor en opdrachtgever.
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-medium text-ink">Werkzaamheden</dt>
-                    <dd>
-                      alle juridische, adviserende, ondersteunende, administratieve en overige
-                      diensten die Louén Juristenkantoor in opdracht verricht, waaronder &ndash;
-                      maar niet uitsluitend &ndash; juridisch advies, dossierbeoordeling, het
-                      opstellen of beoordelen van documenten, correspondentie, contracten,
-                      bezwaarschriften, ingebrekestellingen, klachten, incassowerkzaamheden en
-                      overige juridische ondersteuning.
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-medium text-ink">Partijen</dt>
-                    <dd>Louén Juristenkantoor en opdrachtgever gezamenlijk.</dd>
-                  </div>
-                  <div>
-                    <dt className="font-medium text-ink">Schriftelijk</dt>
-                    <dd>
-                      iedere communicatie per brief of langs elektronische weg, waaronder
-                      e-mail, zolang de inhoud duurzaam kan worden opgeslagen.
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-medium text-ink">Derden</dt>
-                    <dd>
-                      iedere natuurlijke persoon of rechtspersoon die geen partij is bij de
-                      overeenkomst.
-                    </dd>
-                  </div>
-                </dl>
+                <OL>
+                  <li>
+                    In deze algemene voorwaarden wordt verstaan onder:
+                    <div className="mt-3 space-y-2">
+                      <p>
+                        <strong>Louén:</strong> Louén Juristenkantoor, de eenmanszaak van Louelle
+                        Jo-Ann Boot, gevestigd aan de Sportlaan 61, 3135 GS Vlaardingen,
+                        ingeschreven bij de Kamer van Koophandel onder nummer 42122671, handelend
+                        onder de naam Louén Juristenkantoor.
+                      </p>
+                      <p>
+                        <strong>Opdrachtgever:</strong> de natuurlijke persoon of rechtspersoon die
+                        met Louén een overeenkomst aangaat of aan wie Louén een offerte uitbrengt.
+                      </p>
+                      <p>
+                        <strong>Consument:</strong> een opdrachtgever die een natuurlijk persoon is
+                        en niet handelt in de uitoefening van een beroep of bedrijf.
+                      </p>
+                      <p>
+                        <strong>Zakelijke opdrachtgever:</strong> een opdrachtgever die geen
+                        consument is.
+                      </p>
+                      <p>
+                        <strong>Overeenkomst:</strong> de overeenkomst van opdracht als bedoeld in
+                        artikel 7:400 van het Burgerlijk Wetboek (BW) tussen Louén en
+                        opdrachtgever, met inbegrip van elke wijziging, aanvulling en
+                        vervolgopdracht.
+                      </p>
+                      <p>
+                        <strong>Werkzaamheden:</strong> alle juridische, adviserende en
+                        ondersteunende diensten die Louén voor opdrachtgever verricht, zoals
+                        juridisch advies, dossierbeoordeling, het opstellen of beoordelen van
+                        documenten, correspondentie, bezwaar- en klaagschriften,
+                        ingebrekestellingen, onderhandelingen en incassowerkzaamheden.
+                      </p>
+                      <p>
+                        <strong>Schriftelijk:</strong> per brief of langs elektronische weg,
+                        waaronder e-mail, mits de inhoud duurzaam kan worden opgeslagen.
+                      </p>
+                      <p>
+                        <strong>Overeenkomst op afstand:</strong> een overeenkomst die wordt
+                        gesloten zonder gelijktijdige fysieke aanwezigheid van partijen, met
+                        uitsluitend gebruik van communicatie op afstand zoals e-mail, telefoon of
+                        videobellen.
+                      </p>
+                    </div>
+                  </li>
+                  <li>
+                    Waar in deze voorwaarden &ldquo;opdrachtgever&rdquo; staat, gelden de
+                    bepalingen voor consumenten en zakelijke opdrachtgevers, tenzij de bepaling
+                    uitdrukkelijk anders aangeeft.
+                  </li>
+                </OL>
               </Article>
 
-              <Article number={2} title="Identiteit van Louén Juristenkantoor">
-                <p>Louén Juristenkantoor is een eenmanszaak gevestigd te Rotterdam.</p>
-                <p>De onderneming wordt gedreven door Louelle Jo-Ann Boot.</p>
-                <div className="mt-6 rounded-2xl border border-line bg-beige/30 p-6">
-                  <p className="mb-3 text-sm font-medium text-ink">Contactgegevens</p>
-                  <dl className="grid grid-cols-1 gap-x-8 gap-y-2 text-[0.92rem] sm:grid-cols-2">
-                    <div className="flex gap-2">
-                      <dt className="text-graphite/60">Vestigingsplaats:</dt>
-                      <dd>Rotterdam</dd>
-                    </div>
-                    <div className="flex gap-2">
-                      <dt className="text-graphite/60">E-mailadres:</dt>
-                      <dd>info@louenjuristen.nl</dd>
-                    </div>
-                    <div className="flex gap-2">
-                      <dt className="text-graphite/60">Telefoonnummer:</dt>
-                      <dd>+31 6 38970314</dd>
-                    </div>
-                    <div className="flex gap-2">
-                      <dt className="text-graphite/60">Website:</dt>
-                      <dd>www.louenjuristen.nl</dd>
-                    </div>
-                    <div className="flex gap-2">
-                      <dt className="text-graphite/60">KvK-nummer:</dt>
-                      <dd>volgt</dd>
-                    </div>
-                    <div className="flex gap-2">
-                      <dt className="text-graphite/60">BTW-identificatienummer:</dt>
-                      <dd>volgt</dd>
-                    </div>
-                  </dl>
-                </div>
+              <Article number={2} title="Identiteit en contactgegevens">
+                <p>
+                  Louén Juristenkantoor is een eenmanszaak, gedreven door Louelle Jo-Ann Boot.
+                  Louén is een juridisch dienstverlener en geen advocatenkantoor.
+                </p>
+                <LegalInfoCard
+                  label="Louén Juristenkantoor"
+                  rows={[
+                    { key: "Vestigingsadres", value: "Sportlaan 61, 3135 GS Vlaardingen" },
+                    { key: "E-mailadres", value: "info@louenjuristen.nl" },
+                    { key: "Telefoonnummer", value: "+31 6 38970314" },
+                    { key: "Website", value: "www.louenjuristen.nl" },
+                    { key: "KvK-nummer", value: "42122671" },
+                    { key: "Btw-identificatienummer", value: "NL005511949B78" },
+                  ]}
+                />
               </Article>
 
               <Article number={3} title="Toepasselijkheid">
                 <OL>
                   <li>
-                    Deze algemene voorwaarden zijn van toepassing op alle offertes,
-                    overeenkomsten, werkzaamheden, adviezen, diensten en overige
-                    rechtsverhoudingen tussen Louén Juristenkantoor en opdrachtgever.
+                    Deze voorwaarden zijn van toepassing op alle offertes, overeenkomsten en
+                    werkzaamheden van Louén en op alle daaruit voortvloeiende rechtsverhoudingen.
                   </li>
                   <li>
-                    Door een opdracht te verstrekken verklaart opdrachtgever kennis te hebben
-                    genomen van deze algemene voorwaarden en daarmee akkoord te gaan.
+                    Louén stelt deze voorwaarden aan opdrachtgever ter beschikking vóór of bij het
+                    sluiten van de overeenkomst, bij voorkeur als bijlage bij de offerte of
+                    opdrachtbevestiging. Is dat redelijkerwijs niet mogelijk, dan geeft Louén aan
+                    waar de voorwaarden zijn in te zien en dat zij op verzoek kosteloos worden
+                    toegezonden.
                   </li>
                   <li>
-                    Afwijkingen van deze voorwaarden zijn uitsluitend geldig indien deze
-                    uitdrukkelijk en schriftelijk door Louén Juristenkantoor zijn bevestigd.
+                    Door akkoord te gaan met een offerte of opdrachtbevestiging, of door een
+                    opdracht te verstrekken, verklaart opdrachtgever deze voorwaarden te hebben
+                    ontvangen en ermee in te stemmen.
+                  </li>
+                  <li>Afwijkingen van deze voorwaarden gelden alleen als Louén ze schriftelijk heeft bevestigd.</li>
+                  <li>De toepasselijkheid van algemene voorwaarden van opdrachtgever wordt uitdrukkelijk uitgesloten.</li>
+                  <li>
+                    Is een bepaling nietig of wordt zij vernietigd, dan blijven de overige
+                    bepalingen van kracht. Partijen vervangen die bepaling dan door een geldige
+                    bepaling die zoveel mogelijk dezelfde strekking heeft.
                   </li>
                   <li>
-                    De toepasselijkheid van algemene voorwaarden van opdrachtgever wordt
-                    uitdrukkelijk van de hand gewezen, tenzij schriftelijk anders is
-                    overeengekomen.
+                    Bepalingen van dwingend consumentenrecht gaan voor, voor zover een bepaling in
+                    deze voorwaarden ten nadele van een consument daarvan afwijkt.
                   </li>
                   <li>
-                    Indien één of meerdere bepalingen uit deze algemene voorwaarden geheel of
-                    gedeeltelijk nietig blijken te zijn of worden vernietigd, blijven de
-                    overige bepalingen volledig van kracht. Partijen zullen in dat geval een
-                    vervangende bepaling overeenkomen die zoveel mogelijk aansluit bij het
-                    doel en de strekking van de oorspronkelijke bepaling.
-                  </li>
-                  <li>
-                    Indien Louén Juristenkantoor niet steeds strikte naleving van deze
-                    voorwaarden verlangt, betekent dit niet dat deze voorwaarden niet langer
-                    van toepassing zijn of dat afstand wordt gedaan van enig recht.
+                    Dat Louén een bepaling van deze voorwaarden niet of niet steeds toepast,
+                    betekent niet dat zij afstand doet van haar recht om dat later wel te doen.
                   </li>
                 </OL>
               </Article>
@@ -190,40 +169,22 @@ export default function AlgemeneVoorwaardenPage() {
               <Article number={4} title="Offertes en totstandkoming van de overeenkomst">
                 <OL>
                   <li>
-                    Alle offertes, prijsopgaven en aanbiedingen van Louén Juristenkantoor zijn
-                    vrijblijvend, tenzij uitdrukkelijk schriftelijk anders is vermeld.
+                    Offertes en prijsopgaven van Louén zijn geldig gedurende dertig (30) dagen na
+                    dagtekening, tenzij een andere termijn is vermeld. Louén kan een vrijblijvende
+                    offerte tot aan de aanvaarding intrekken.
                   </li>
                   <li>
-                    Offertes zijn geldig gedurende dertig (30) dagen na dagtekening, tenzij
-                    anders aangegeven.
+                    Een overeenkomst komt tot stand op het moment dat opdrachtgever een offerte of
+                    opdrachtbevestiging van Louén schriftelijk aanvaardt, waaronder per e-mail, of,
+                    als dat eerder gebeurt, op het moment dat Louén op verzoek van opdrachtgever
+                    met de werkzaamheden begint.
                   </li>
+                  <li>Kennelijke verschrijvingen en rekenfouten in een offerte binden Louén niet.</li>
+                  <li>Een aanbieding of prijsafspraak geldt alleen voor de opdracht waarvoor zij is gedaan.</li>
                   <li>
-                    Kennelijke schrijffouten, rekenfouten of vergissingen in offertes of
-                    prijsopgaven binden Louén Juristenkantoor niet.
-                  </li>
-                  <li>
-                    Een overeenkomst komt tot stand op het moment dat:
-                    <SubOL>
-                      <li>opdrachtgever een offerte schriftelijk of elektronisch accepteert;</li>
-                      <li>
-                        opdrachtgever mondeling opdracht verstrekt en Louén Juristenkantoor
-                        deze aanvaardt; of
-                      </li>
-                      <li>
-                        Louén Juristenkantoor feitelijk een aanvang maakt met de uitvoering van
-                        de werkzaamheden.
-                      </li>
-                    </SubOL>
-                  </li>
-                  <li>
-                    Indien meerdere personen gezamenlijk opdrachtgever zijn, zijn zij
-                    hoofdelijk aansprakelijk voor alle verplichtingen die uit de overeenkomst
-                    voortvloeien.
-                  </li>
-                  <li>
-                    Aanbiedingen of prijsafspraken gelden uitsluitend voor de betreffende
-                    opdracht en kunnen niet automatisch worden toegepast op toekomstige
-                    opdrachten.
+                    Verstrekken meerdere personen gezamenlijk een opdracht, dan zijn zij elk
+                    hoofdelijk aansprakelijk voor de nakoming van de verplichtingen uit de
+                    overeenkomst (artikel 7:407 BW).
                   </li>
                 </OL>
               </Article>
@@ -231,51 +192,46 @@ export default function AlgemeneVoorwaardenPage() {
               <Article number={5} title="Uitvoering van de opdracht">
                 <OL>
                   <li>
-                    Louén Juristenkantoor zal de overeenkomst naar beste inzicht, deskundigheid
-                    en zorgvuldigheid uitvoeren, overeenkomstig de eisen van goed vakmanschap.
+                    Louén voert de overeenkomst uit met de zorg van een goed opdrachtnemer
+                    (artikel 7:401 BW) en naar beste inzicht en vermogen.
                   </li>
                   <li>
-                    De dienstverlening van Louén Juristenkantoor betreft een
-                    inspanningsverbintenis en nadrukkelijk geen resultaatsverbintenis. Er wordt
-                    geen garantie gegeven op een bepaald juridisch resultaat, de uitkomst van
-                    een procedure of het succes van een bezwaar, klacht, onderhandeling of
-                    andere juridische actie.
+                    Louén heeft een inspanningsverplichting en geen resultaatsverplichting. Zij kan
+                    de uitkomst van een procedure, bezwaar, klacht, onderhandeling of andere actie
+                    niet garanderen.
                   </li>
                   <li>
-                    Louén Juristenkantoor is geen advocatenkantoor en verricht geen
-                    werkzaamheden waarvoor de wet verplichte procesvertegenwoordiging door een
-                    advocaat voorschrijft. Indien een zaak daarom vraagt, kan opdrachtgever
-                    worden geadviseerd zich te wenden tot een advocaat of andere
-                    gespecialiseerde rechtsbijstandverlener.
+                    Louén is geen advocaat en verricht geen werkzaamheden waarvoor de wet
+                    vertegenwoordiging door een advocaat verplicht stelt. Waar de wet dat toestaat,
+                    kan Louén als gemachtigde van opdrachtgever optreden. Vraagt een zaak om een
+                    advocaat, dan adviseert Louén opdrachtgever dat tijdig en kan zij opdrachtgever
+                    helpen bij het vinden van een advocaat.
                   </li>
                   <li>
-                    Louén Juristenkantoor is gerechtigd werkzaamheden geheel of gedeeltelijk
-                    door derden te laten verrichten indien dit naar haar oordeel noodzakelijk
-                    of wenselijk is voor een zorgvuldige uitvoering van de opdracht. Vooraf zal
-                    opdrachtgever hierover, voor zover redelijkerwijs mogelijk, worden
-                    geïnformeerd.
+                    Louén mag derden bij de uitvoering inschakelen als dat voor een zorgvuldige
+                    uitvoering nodig of wenselijk is. Zij overlegt dit vooraf met opdrachtgever als
+                    dat voor opdrachtgever tot extra kosten leidt. Louén zet daarbij de zorg voort
+                    die van haar mag worden verwacht.
                   </li>
                   <li>
-                    Termijnen die door Louén Juristenkantoor worden genoemd zijn indicatief,
-                    tenzij uitdrukkelijk schriftelijk is overeengekomen dat sprake is van een
-                    fatale termijn.
+                    Termijnen die Louén noemt zijn indicatief, tenzij schriftelijk is
+                    overeengekomen dat sprake is van een fatale termijn.
                   </li>
                   <li>
-                    Opdrachtgever blijft te allen tijde verantwoordelijk voor het tijdig
-                    aanleveren van correcte, volledige en actuele informatie die noodzakelijk
-                    is voor de uitvoering van de opdracht.
+                    Bij incassowerkzaamheden ontvangt Louén zelf geen gelden voor opdrachtgever,
+                    tenzij schriftelijk anders is overeengekomen. Kosten van deurwaarders en andere
+                    derden komen voor rekening van opdrachtgever, voor zover die niet op de
+                    wederpartij kunnen worden verhaald.
                   </li>
                   <li>
-                    Indien opdrachtgever benodigde informatie niet, niet volledig of niet
-                    tijdig verstrekt, is Louén Juristenkantoor gerechtigd de uitvoering van de
-                    werkzaamheden op te schorten en eventuele daaruit voortvloeiende extra
-                    kosten aan opdrachtgever in rekening te brengen.
+                    Een proceskostenveroordeling dekt meestal maar een deel van de werkelijke
+                    kosten. Het deel dat niet door de wederpartij wordt vergoed, blijft voor
+                    rekening van opdrachtgever.
                   </li>
                   <li>
-                    Louén Juristenkantoor behoudt zich het recht voor een opdracht te weigeren
-                    of tussentijds te beëindigen indien voortzetting in strijd zou zijn met
-                    wet- en regelgeving, beroepsethiek, de goede zeden of indien sprake is van
-                    misbruik van dienstverlening of een vertrouwensbreuk.
+                    Louén adviseert uitsluitend over Nederlands recht. Is buitenlands of ander
+                    niet-Nederlands recht van belang, dan wijst zij opdrachtgever daarop en
+                    adviseert zij daarover niet.
                   </li>
                 </OL>
               </Article>
@@ -283,338 +239,505 @@ export default function AlgemeneVoorwaardenPage() {
               <Article number={6} title="Verplichtingen van de opdrachtgever">
                 <OL>
                   <li>
-                    Opdrachtgever verplicht zich alle gegevens, documenten en overige
-                    informatie die voor de uitvoering van de overeenkomst van belang zijn
-                    volledig, juist en tijdig aan Louén Juristenkantoor te verstrekken.
+                    Opdrachtgever verstrekt alle gegevens en stukken die Louén nodig heeft
+                    volledig, juist en op tijd, en blijft ook daarna alle relevante ontwikkelingen
+                    direct doorgeven.
                   </li>
                   <li>
-                    Opdrachtgever staat in voor de juistheid, volledigheid en betrouwbaarheid
-                    van de verstrekte informatie, ook indien deze afkomstig is van derden.
+                    Opdrachtgever staat in voor de juistheid en volledigheid van de informatie die
+                    hij verstrekt, ook als die van derden afkomstig is. Louén mag van die
+                    informatie uitgaan, tenzij zij redelijkerwijs aan de juistheid had moeten
+                    twijfelen.
                   </li>
                   <li>
-                    Indien opdrachtgever onjuiste, onvolledige of misleidende informatie
-                    verstrekt, is Louén Juristenkantoor niet aansprakelijk voor de gevolgen
-                    daarvan.
+                    Opdrachtgever geeft Louén stukken waarin een termijn loopt (zoals een
+                    dagvaarding, beschikking of besluit) zo snel mogelijk door. Louén bewaakt
+                    termijnen die voortvloeien uit de overeengekomen werkzaamheden. Zij is niet
+                    verantwoordelijk voor termijnen die zijn verstreken voordat opdrachtgever de
+                    stukken aan haar heeft gegeven, of die buiten de opdracht vallen.
                   </li>
                   <li>
-                    Opdrachtgever is zelf verantwoordelijk voor het bewaken van wettelijke
-                    termijnen, bezwaar- en beroepstermijnen en overige vervaltermijnen, tenzij
-                    uitdrukkelijk schriftelijk is overeengekomen dat Louén Juristenkantoor deze
-                    verantwoordelijkheid op zich neemt.
+                    Verstrekt opdrachtgever informatie niet, niet volledig of niet op tijd, dan mag
+                    Louén de werkzaamheden opschorten. Extra kosten daardoor, zoals extra uren, mag
+                    zij in rekening brengen. Bij een consument doet zij dat alleen nadat zij hem
+                    hierover heeft geïnformeerd.
                   </li>
                   <li>
-                    Opdrachtgever dient Louén Juristenkantoor direct te informeren over iedere
-                    wijziging die van invloed kan zijn op de uitvoering van de opdracht.
-                  </li>
-                  <li>
-                    Opdrachtgever zal zich gedurende de uitvoering van de opdracht redelijk en
-                    coöperatief opstellen en alle medewerking verlenen die noodzakelijk is voor
-                    een correcte uitvoering van de werkzaamheden.
-                  </li>
-                  <li>
-                    Indien opdrachtgever zijn verplichtingen uit dit artikel niet nakomt, is
-                    Louén Juristenkantoor gerechtigd de uitvoering van de opdracht op te
-                    schorten of de overeenkomst geheel of gedeeltelijk te beëindigen, zonder
-                    gehouden te zijn tot enige schadevergoeding.
+                    Opdrachtgever werkt redelijk mee en geeft Louén de ruimte om de opdracht naar
+                    eigen professioneel inzicht uit te voeren, onder voorbehoud van het recht om
+                    aanwijzingen te geven (artikel 7:402 BW).
                   </li>
                 </OL>
               </Article>
 
-              <Article number={7} title="Communicatie en elektronische dienstverlening">
+              <Article number={7} title="Communicatie">
                 <OL>
                   <li>
-                    Louén Juristenkantoor biedt haar dienstverlening onder meer aan via
-                    e-mail, telefoon, WhatsApp, videobellen en andere digitale
-                    communicatiemiddelen.
+                    Louén communiceert met opdrachtgever per e-mail, telefoon, videobellen,
+                    WhatsApp of een ander digitaal middel. Opdrachtgever stemt ermee in dat zij
+                    rechtsgeldig langs elektronische weg communiceren.
                   </li>
                   <li>
-                    Opdrachtgever stemt ermee in dat communicatie langs elektronische weg
-                    rechtsgeldig kan plaatsvinden.
+                    Opdrachtgever zorgt voor een actief e-mailadres en controleert regelmatig zijn
+                    spamfilter. Louén mag ervan uitgaan dat berichten die naar het laatst opgegeven
+                    adres zijn verstuurd, opdrachtgever bereiken.
                   </li>
                   <li>
-                    Verzending van e-mails of andere digitale berichten geschiedt voor
-                    rekening en risico van opdrachtgever vanaf het moment waarop het bericht
-                    het verzendsysteem van Louén Juristenkantoor heeft verlaten.
+                    Berichten via WhatsApp of een vergelijkbare app dienen alleen voor praktische
+                    afstemming en zijn geen volledig juridisch advies, tenzij Louén dat
+                    uitdrukkelijk schriftelijk bevestigt.
                   </li>
                   <li>
-                    Louén Juristenkantoor is niet aansprakelijk voor vertragingen, storingen
-                    of verlies van elektronische communicatie veroorzaakt door
-                    internetstoringen, technische defecten, spamfilters, softwareproblemen of
-                    omstandigheden buiten haar invloed.
+                    Louén kan niet garanderen dat elektronische communicatie veilig of ongestoord
+                    verloopt. Zij is niet aansprakelijk voor storingen of verlies daarvan, behalve
+                    als artikel 14 lid 4 van toepassing is.
+                  </li>
+                </OL>
+              </Article>
+
+              <Article number={8} title="Tarieven en pakketten">
+                <OL>
+                  <li>
+                    Tenzij anders is overeengekomen, rekent Louén een uurtarief van € 99,00
+                    exclusief btw (€ 119,79 inclusief 21% btw). Louén kan ook een vaste prijs, een
+                    voorschot of een pakket afspreken.
                   </li>
                   <li>
-                    Via WhatsApp of vergelijkbare berichtenapps verstrekte informatie is
-                    uitsluitend bedoeld als praktische communicatie en mag niet zonder meer
-                    worden beschouwd als een volledig juridisch advies, tenzij uitdrukkelijk
+                    Prijzen voor zakelijke opdrachtgevers zijn exclusief btw. Aan consumenten
+                    vermeldt Louén prijzen inclusief btw, of vermeldt zij uitdrukkelijk beide
+                    bedragen.
+                  </li>
+                  <li>
+                    Een vaste prijs geldt voor de werkzaamheden die in de opdrachtbevestiging
+                    staan. Alle andere werkzaamheden zijn meerwerk (artikel 13).
+                  </li>
+                  <li>
+                    Pakketten zijn bedoeld voor zakelijke opdrachtgevers. Een pakket bestaat uit
+                    een aantal uren dat opdrachtgever binnen drie (3) maanden na de overeengekomen
+                    startdatum kan gebruiken. Uren die na die periode niet zijn gebruikt, vervallen
+                    zonder recht op terugbetaling. Extra uren worden tegen het dan geldende
+                    uurtarief afzonderlijk in rekening gebracht.
+                  </li>
+                  <li>
+                    Louén kan haar tarieven jaarlijks wijzigen. Een wijziging geldt niet voor een
+                    overeengekomen vaste prijs of een pakket dat al is afgenomen. Een consument kan
+                    de overeenkomst opzeggen als Louén het tarief binnen drie maanden na het
+                    sluiten van de overeenkomst verhoogt. Een prijsverhoging aan een consument na
+                    die periode kondigt Louén schriftelijk aan, en de consument kan de
+                    overeenkomst dan binnen dertig (30) dagen na de aankondiging opzeggen.
+                  </li>
+                  <li>
+                    Louén mag noodzakelijke externe kosten, zoals griffierecht, deurwaarderskosten,
+                    reis- en parkeerkosten en kosten voor stukken, doorberekenen. Zij meldt dat
+                    vooraf als het om een substantieel bedrag gaat.
+                  </li>
+                  <li>
+                    Blijkt tijdens de uitvoering dat de omvang van de werkzaamheden aanmerkelijk
+                    groter is dan redelijkerwijs te voorzien was, dan informeert Louén
+                    opdrachtgever daarover zo snel mogelijk.
+                  </li>
+                  <li>
+                    Een raming of schatting van uren of kosten is een indicatie en geen vaste
+                    prijs, tenzij Louén die uitdrukkelijk schriftelijk als vaste prijs bevestigt.
+                  </li>
+                </OL>
+              </Article>
+
+              <Article number={9} title="Facturering, betaling en incassokosten">
+                <OL>
+                  <li>
+                    Louén stuurt facturen digitaal, tenzij anders is overeengekomen. Zij mag een
+                    voorschot vragen vóór zij met de werkzaamheden begint of verdergaat. Een
+                    voorschot wordt verrekend met de eindfactuur. Een voorschot dat de totale
+                    kosten te boven gaat, betaalt zij terug.
+                  </li>
+                  <li>
+                    De betalingstermijn is veertien (14) dagen na factuurdatum, tenzij schriftelijk
                     anders is overeengekomen.
                   </li>
                   <li>
-                    Louén Juristenkantoor behoudt zich het recht voor communicatiekanalen
-                    tijdelijk of permanent te wijzigen.
+                    Een zakelijke opdrachtgever betaalt zonder korting, opschorting of verrekening.
+                    Een consument behoudt zijn wettelijke bevoegdheden tot opschorting en
+                    verrekening.
+                  </li>
+                  <li>
+                    Betaalt opdrachtgever niet binnen de betalingstermijn, dan is hij in verzuim.
+                    Bij een consument stuurt Louén eerst een schriftelijke aanmaning met een
+                    betalingstermijn van ten minste veertien (14) dagen, die ingaat op de dag na
+                    ontvangst van de aanmaning. Bij een zakelijke opdrachtgever treedt het verzuim
+                    in na het verstrijken van de betalingstermijn, zonder dat een ingebrekestelling
+                    nodig is.
+                  </li>
+                  <li>
+                    Vanaf het verzuim is opdrachtgever de wettelijke rente verschuldigd: de
+                    wettelijke rente voor niet-handelstransacties (artikel 6:119 BW) bij een
+                    consument en de wettelijke handelsrente (artikel 6:119a BW) bij een zakelijke
+                    opdrachtgever die handelt in de uitoefening van een beroep of bedrijf.
+                  </li>
+                  <li>
+                    Is opdrachtgever in verzuim, dan komen de buitengerechtelijke incassokosten
+                    voor zijn rekening. Deze worden berekend volgens het Besluit vergoeding voor
+                    buitengerechtelijke incassokosten, met een minimum van € 40,00. Een consument
+                    is deze kosten pas verschuldigd nadat hij een aanmaning als bedoeld in lid 4
+                    heeft ontvangen en de termijn daarvan ongebruikt is verstreken (artikel 6:96
+                    lid 6 BW). Dit laat het recht van Louén op vergoeding van gerechtelijke kosten
+                    en proceskosten onverlet.
+                  </li>
+                  <li>
+                    Een betaling gaat eerst naar de verschuldigde kosten en rente, daarna naar de
+                    oudste openstaande factuur, ook als opdrachtgever iets anders aangeeft.
                   </li>
                 </OL>
               </Article>
 
-              <Article number={8} title="Tarieven en prijswijzigingen">
+              <Article number={10} title="Herroepingsrecht van de consument">
                 <OL>
+                  <li>Dit artikel geldt alleen als een consument de overeenkomst met Louén op afstand sluit.</li>
                   <li>
-                    Tenzij schriftelijk anders overeengekomen bedraagt het standaarduurtarief
-                    van Louén Juristenkantoor &euro; 100,00 exclusief btw.
+                    De consument kan de overeenkomst binnen veertien (14) dagen zonder opgave van
+                    redenen herroepen (artikel 6:230o BW). De termijn gaat in op de dag na het
+                    sluiten van de overeenkomst.
                   </li>
                   <li>
-                    Voor bepaalde werkzaamheden kunnen vaste prijzen, abonnementen of
-                    pakketprijzen worden overeengekomen.
+                    De consument herroept door een ondubbelzinnige verklaring aan Louén,
+                    bijvoorbeeld per e-mail aan info@louenjuristen.nl. Hij kan daarvoor het
+                    modelformulier in de bijlage gebruiken, maar hoeft dat niet. Het volstaat de
+                    verklaring te verzenden vóór de termijn van veertien dagen is verstreken.
                   </li>
                   <li>
-                    Indien tijdens de uitvoering van de opdracht blijkt dat de omvang van de
-                    werkzaamheden aanzienlijk groter is dan vooraf redelijkerwijs kon worden
-                    voorzien, zal opdrachtgever hierover zo spoedig mogelijk worden
-                    geïnformeerd.
+                    Wil de consument dat Louén al tijdens de bedenktijd begint, dan vraagt Louén
+                    hem dat uitdrukkelijk te bevestigen. Herroept hij daarna, dan betaalt hij een
+                    evenredig deel van de prijs voor wat Louén op dat moment al heeft verricht,
+                    afgezet tegen alles wat is overeengekomen.
                   </li>
                   <li>
-                    Werkzaamheden die buiten de oorspronkelijke opdracht vallen worden
-                    beschouwd als meerwerk en afzonderlijk in rekening gebracht.
+                    Heeft Louén de werkzaamheden volledig uitgevoerd nadat de consument daarom
+                    uitdrukkelijk heeft verzocht en hij heeft erkend dat hij zijn herroepingsrecht
+                    verliest zodra de dienst volledig is uitgevoerd, dan kan hij niet meer
+                    herroepen.
                   </li>
                   <li>
-                    Louén Juristenkantoor behoudt zich het recht voor haar tarieven jaarlijks
-                    te wijzigen. Tariefswijzigingen hebben geen terugwerkende kracht op reeds
-                    overeengekomen werkzaamheden, tenzij partijen schriftelijk anders
-                    overeenkomen.
-                  </li>
-                  <li>
-                    Reis-, parkeer-, griffie-, koeriers-, print-, verzend- of andere
-                    noodzakelijke externe kosten kunnen afzonderlijk aan opdrachtgever worden
-                    doorbelast.
+                    Louén betaalt wat de consument heeft betaald, na aftrek van het bedrag dat
+                    volgens lid 4 verschuldigd is, onverwijld terug en uiterlijk binnen veertien
+                    (14) dagen nadat zij de herroeping heeft ontvangen (artikel 6:230r BW).
                   </li>
                 </OL>
               </Article>
 
-              <Article number={9} title="Facturering en betaling">
-                <OL>
-                  <li>Facturen worden digitaal verzonden, tenzij schriftelijk anders is overeengekomen.</li>
-                  <li>
-                    De betalingstermijn bedraagt veertien (14) dagen na factuurdatum, tenzij
-                    schriftelijk een andere termijn is overeengekomen.
-                  </li>
-                  <li>Betaling dient zonder opschorting, korting, verrekening of inhouding plaats te vinden.</li>
-                  <li>
-                    Indien opdrachtgever niet tijdig betaalt, verkeert hij van rechtswege in
-                    verzuim zonder dat een ingebrekestelling is vereist.
-                  </li>
-                  <li>
-                    Vanaf het moment van verzuim is opdrachtgever de wettelijke rente
-                    verschuldigd overeenkomstig artikel 6:119 BW dan wel artikel 6:119a BW
-                    indien opdrachtgever handelt in de uitoefening van een beroep of bedrijf.
-                  </li>
-                  <li>
-                    Alle redelijke buitengerechtelijke incassokosten komen voor rekening van
-                    opdrachtgever. Deze worden berekend overeenkomstig de Wet normering
-                    buitengerechtelijke incassokosten en het daarbij behorende Besluit.
-                  </li>
-                  <li>
-                    Door opdrachtgever gedane betalingen strekken eerst in mindering op
-                    verschuldigde rente en kosten en vervolgens op de oudste openstaande
-                    factuur.
-                  </li>
-                  <li>
-                    Louén Juristenkantoor kan verlangen dat een voorschot wordt voldaan
-                    alvorens met de werkzaamheden wordt aangevangen of deze worden voortgezet.
-                  </li>
-                </OL>
-              </Article>
-
-              <Article number={10} title="Opschorting, beëindiging en weigering van werkzaamheden">
+              <Article number={11} title="Opzegging, opschorting en beëindiging">
                 <OL>
                   <li>
-                    Louén Juristenkantoor is gerechtigd de uitvoering van werkzaamheden
-                    onmiddellijk op te schorten indien:
+                    Opdrachtgever kan de overeenkomst op elk moment schriftelijk opzeggen (artikel
+                    7:408 lid 1 BW). Een consument is daarvoor geen schadevergoeding verschuldigd
+                    (artikel 7:408 lid 3 BW). Opdrachtgever betaalt in alle gevallen voor de
+                    werkzaamheden die Louén tot de opzegging heeft verricht, en voor de kosten die
+                    zij heeft gemaakt (artikelen 7:406 en 7:411 BW).
+                  </li>
+                  <li>
+                    Zegt een zakelijke opdrachtgever op, dan kan Louén aanspraak maken op loon dat
+                    zij door de opzegging misloopt, voor zover dat redelijk is. Voor een pakket
+                    geldt dat ongebruikte uren niet worden terugbetaald.
+                  </li>
+                  <li>
+                    Louén kan de overeenkomst alleen opzeggen als daar een gewichtige reden voor is
+                    (artikel 7:408 lid 2 BW). Daarvan is bijvoorbeeld sprake als:
                     <SubOL>
-                      <li>opdrachtgever zijn betalingsverplichtingen niet nakomt;</li>
-                      <li>opdrachtgever onvoldoende medewerking verleent;</li>
-                      <li>noodzakelijke informatie uitblijft;</li>
-                      <li>sprake is van misbruik van dienstverlening;</li>
+                      <li>opdrachtgever zijn betalingsverplichtingen na een aanmaning niet nakomt;</li>
+                      <li>opdrachtgever ondanks een verzoek geen of onvoldoende medewerking of informatie geeft;</li>
+                      <li>het vertrouwen tussen partijen ernstig is verstoord;</li>
                       <li>
-                        de opdracht naar het oordeel van Louén Juristenkantoor strijdig is met
-                        de wet, de openbare orde of de goede zeden.
+                        voortzetting in strijd zou zijn met de wet, de openbare orde of de goede
+                        zeden, of een belangenconflict oplevert;
+                      </li>
+                      <li>
+                        opdrachtgever Louén aan een aanwijzing houdt waartoe zij op redelijke
+                        gronden niet bereid is (artikel 7:402 lid 2 BW).
                       </li>
                     </SubOL>
                   </li>
                   <li>
-                    Tijdens de opschorting blijven alle betalingsverplichtingen van
-                    opdrachtgever onverminderd van kracht.
+                    Louén mag de werkzaamheden opschorten als opdrachtgever in verzuim is met
+                    betaling van een factuur of voorschot, of als opdrachtgever zijn verplichtingen
+                    uit artikel 6 niet nakomt. Louén kondigt de opschorting vooraf aan en benoemt
+                    de gevolgen voor lopende termijnen.
                   </li>
                   <li>
-                    Louén Juristenkantoor is gerechtigd de overeenkomst zonder rechterlijke
-                    tussenkomst geheel of gedeeltelijk te beëindigen indien voortzetting
-                    redelijkerwijs niet van haar kan worden verlangd.
-                  </li>
-                  <li>
-                    Reeds verrichte werkzaamheden blijven volledig verschuldigd, ook indien de
-                    overeenkomst tussentijds wordt beëindigd.
-                  </li>
-                  <li>
-                    Louén Juristenkantoor is niet aansprakelijk voor schade die ontstaat
-                    doordat werkzaamheden overeenkomstig dit artikel worden opgeschort of
-                    beëindigd.
+                    Bij beëindiging door Louén zorgt zij ervoor dat opdrachtgever in redelijkheid
+                    in staat blijft om elders hulp te zoeken, en geeft zij dossierstukken op
+                    verzoek af.
                   </li>
                 </OL>
               </Article>
 
-              <Article number={11} title="Annulering en verplaatsing van afspraken">
+              <Article number={12} title="Annulering en verplaatsing van afspraken">
                 <OL>
                   <li>
-                    Afspraken voor een intakegesprek, adviesgesprek of andere dienstverlening
-                    kunnen kosteloos worden geannuleerd of verplaatst tot uiterlijk
-                    vierentwintig (24) uur v&oacute;&oacute;r het afgesproken tijdstip.
+                    Een betaald gesprek kan kosteloos worden geannuleerd of verplaatst tot
+                    uiterlijk vierentwintig (24) uur vóór aanvang.
                   </li>
                   <li>
-                    Bij annulering binnen vierentwintig (24) uur of indien opdrachtgever
-                    zonder bericht niet verschijnt, is Louén Juristenkantoor gerechtigd de
-                    voor de afspraak gereserveerde tijd geheel of gedeeltelijk in rekening te
-                    brengen.
+                    Bij latere annulering of niet verschijnen mag Louén de gereserveerde tijd in
+                    rekening brengen tegen het overeengekomen tarief, met een maximum van het
+                    bedrag voor de gereserveerde tijd. Een gratis kennismakingsgesprek wordt niet
+                    in rekening gebracht.
                   </li>
+                  <li>Louén kan afzien van deze kosten bij aantoonbare overmacht aan de kant van opdrachtgever.</li>
                   <li>
-                    Indien sprake is van aantoonbare overmacht aan de zijde van opdrachtgever
-                    kan Louén Juristenkantoor besluiten hiervan af te wijken.
-                  </li>
-                  <li>
-                    Louén Juristenkantoor behoudt zich het recht voor een afspraak wegens
-                    onvoorziene omstandigheden te verplaatsen. In dat geval wordt zo spoedig
-                    mogelijk een nieuwe afspraak aangeboden.
+                    Louén mag een afspraak om onvoorziene redenen verplaatsen en biedt dan zo snel
+                    mogelijk een nieuwe afspraak aan.
                   </li>
                 </OL>
               </Article>
 
-              <Article number={12} title="Meerwerk en aanvullende opdrachten">
+              <Article number={13} title="Meerwerk en aanvullende opdrachten">
                 <OL>
+                  <li>Werkzaamheden die buiten de overeengekomen opdracht vallen, zijn meerwerk.</li>
                   <li>
-                    Werkzaamheden die niet uitdrukkelijk onder de oorspronkelijke opdracht
-                    vallen, worden aangemerkt als meerwerk.
+                    Louén voert meerwerk uit na overleg en akkoord van opdrachtgever, behalve als
+                    onmiddellijke uitvoering nodig is om schade of het verlies van een recht te
+                    voorkomen. In dat geval informeert zij opdrachtgever zo snel mogelijk.
                   </li>
+                  <li>Meerwerk wordt in rekening gebracht tegen het uurtarief, tenzij een andere prijs is overeengekomen.</li>
                   <li>
-                    Meerwerk wordt uitgevoerd na overleg met opdrachtgever, tenzij
-                    onmiddellijke uitvoering noodzakelijk is om schade, verval van rechten of
-                    het verstrijken van een wettelijke termijn te voorkomen.
-                  </li>
-                  <li>
-                    Meerwerk wordt in rekening gebracht tegen het op dat moment geldende
-                    uurtarief, tenzij schriftelijk een andere prijs is overeengekomen.
-                  </li>
-                  <li>
-                    Een uitbreiding van de opdracht kan gevolgen hebben voor de
-                    oorspronkelijke planning. Louén Juristenkantoor is hiervoor niet
-                    aansprakelijk.
-                  </li>
-                  <li>
-                    Mondeling of per e-mail gegeven aanvullende instructies worden eveneens
-                    beschouwd als een opdracht, tenzij opdrachtgever deze direct gemotiveerd
-                    betwist.
+                    Aanvullende opdrachten of instructies per e-mail, telefoon of app gelden als
+                    opdracht zodra Louén ze schriftelijk heeft bevestigd.
                   </li>
                 </OL>
               </Article>
 
-              <Article number={13} title="Geheimhouding">
+              <Article number={14} title="Aansprakelijkheid">
                 <OL>
                   <li>
-                    Louén Juristenkantoor behandelt alle vertrouwelijke informatie die zij in
-                    het kader van de overeenkomst ontvangt strikt vertrouwelijk.
+                    Louén is alleen aansprakelijk voor schade die het directe gevolg is van een
+                    tekortkoming die aan haar kan worden toegerekend.
                   </li>
                   <li>
-                    Vertrouwelijke informatie wordt uitsluitend gebruikt voor de uitvoering
-                    van de opdracht en wordt niet aan derden verstrekt, tenzij:
+                    Louén heeft een beroepsaansprakelijkheidsverzekering (ING
+                    Beroepsaansprakelijkheidsverzekering, verzekeraar Allianz Nederland
+                    Schadeverzekering). De aansprakelijkheid van Louén is beperkt tot het bedrag dat
+                    de verzekeraar in het betreffende geval uitkeert, vermeerderd met het eigen
+                    risico. Het verzekerde bedrag is € 250.000 per aanspraak en € 500.000 per
+                    verzekeringsjaar. Keert de verzekeraar om welke reden dan ook niet uit, dan is
+                    de aansprakelijkheid beperkt tot het bedrag van het honorarium (exclusief btw)
+                    dat Louén voor de betreffende opdracht heeft ontvangen.
+                  </li>
+                  <li>
+                    Louén is niet aansprakelijk voor indirecte schade van een zakelijke
+                    opdrachtgever, zoals gevolgschade, gemiste omzet of winst, en gederfde
+                    besparingen.
+                  </li>
+                  <li>
+                    De beperkingen in dit artikel gelden niet bij opzet of bewuste roekeloosheid
+                    van Louén, en ook niet voor zover de wet dat niet toestaat.
+                  </li>
+                  <li>
+                    Louén is niet aansprakelijk voor schade die ontstaat doordat opdrachtgever
+                    onjuiste of onvolledige informatie heeft gegeven of stukken te laat heeft
+                    aangeleverd, voor de uitkomst van een procedure of onderhandeling, of voor het
+                    handelen of nalaten van de wederpartij of van andere derden die geen
+                    hulppersoon van Louén zijn.
+                  </li>
+                  <li>
+                    De beperkingen in dit artikel gelden ook voor de derden die Louén bij de
+                    uitvoering inschakelt en voor wie zij aansprakelijk is.
+                  </li>
+                  <li>
+                    Opdrachtgever meldt een tekortkoming binnen bekwame tijd nadat hij die heeft
+                    ontdekt of had kunnen ontdekken. Een vordering van een zakelijke opdrachtgever
+                    tot vergoeding van schade vervalt twaalf (12) maanden nadat hij de schade en de
+                    aansprakelijkheid van Louén kende of redelijkerwijs kon kennen, tenzij hij
+                    binnen die termijn een procedure is begonnen. Voor een consument geldt de
+                    wettelijke verjaringstermijn.
+                  </li>
+                  <li>
+                    Adviezen en stukken van Louén zijn alleen voor opdrachtgever bedoeld. Derden
+                    kunnen daar geen rechten aan ontlenen.
+                  </li>
+                </OL>
+              </Article>
+
+              <Article number={15} title="Overmacht">
+                <OL>
+                  <li>
+                    Louén is niet aansprakelijk voor een tekortkoming die niet aan haar kan worden
+                    toegerekend (artikel 6:75 BW), zoals ziekte, storingen in internet of
+                    systemen, overheidsmaatregelen, of het niet beschikbaar zijn van derden.
+                  </li>
+                  <li>
+                    Duurt de overmacht langer dan dertig (30) dagen, dan kunnen beide partijen de
+                    overeenkomst schriftelijk beëindigen. Opdrachtgever betaalt dan voor de
+                    werkzaamheden die tot dat moment zijn verricht.
+                  </li>
+                </OL>
+              </Article>
+
+              <Article number={16} title="Geheimhouding">
+                <OL>
+                  <li>
+                    Louén behandelt alle vertrouwelijke informatie die zij van opdrachtgever
+                    krijgt, strikt vertrouwelijk, ook na het einde van de overeenkomst.
+                  </li>
+                  <li>
+                    Zij gebruikt die informatie alleen voor de uitvoering van de opdracht en
+                    verstrekt haar niet aan derden, behalve als:
                     <SubOL>
-                      <li>opdrachtgever hiervoor uitdrukkelijk toestemming heeft gegeven;</li>
-                      <li>een wettelijke verplichting tot verstrekking bestaat;</li>
-                      <li>verstrekking noodzakelijk is voor de uitvoering van de opdracht.</li>
+                      <li>opdrachtgever daarvoor toestemming heeft gegeven;</li>
+                      <li>de wet of een rechterlijke uitspraak daartoe verplicht; of</li>
+                      <li>
+                        het nodig is voor de uitvoering van de opdracht, bijvoorbeeld bij het
+                        inschakelen van een deurwaarder of advocaat.
+                      </li>
                     </SubOL>
                   </li>
-                  <li>De geheimhoudingsplicht blijft ook na beëindiging van de overeenkomst van kracht.</li>
                   <li>
-                    Opdrachtgever behandelt eveneens alle vertrouwelijke informatie over de
-                    werkwijze, tarieven, modellen, documenten en interne processen van Louén
-                    Juristenkantoor vertrouwelijk.
-                  </li>
-                  <li>
-                    Indien opdrachtgever in strijd handelt met dit artikel, is hij
-                    aansprakelijk voor de daardoor ontstane schade.
+                    Opdrachtgever behandelt vertrouwelijke informatie over de werkwijze, tarieven,
+                    modellen en documenten van Louén eveneens vertrouwelijk.
                   </li>
                 </OL>
               </Article>
 
-              <Article number={14} title="Privacy en verwerking van persoonsgegevens">
+              <Article number={17} title="Intellectuele eigendom">
                 <OL>
                   <li>
-                    Louén Juristenkantoor verwerkt persoonsgegevens overeenkomstig de
-                    Algemene Verordening Gegevensbescherming (AVG), de Uitvoeringswet AVG en
-                    overige toepasselijke wet- en regelgeving.
+                    Alle rechten van intellectuele eigendom op documenten, modellen, teksten en
+                    werkwijzen die Louén maakt, blijven bij Louén.
                   </li>
                   <li>
-                    Persoonsgegevens worden uitsluitend verwerkt voor:
-                    <SubOL>
-                      <li>het uitvoeren van de overeenkomst;</li>
-                      <li>communicatie met opdrachtgever;</li>
-                      <li>facturering en administratie;</li>
-                      <li>het voldoen aan wettelijke verplichtingen;</li>
-                      <li>het beschermen van gerechtvaardigde belangen van Louén Juristenkantoor.</li>
-                    </SubOL>
-                  </li>
-                  <li>
-                    Louén Juristenkantoor treft passende technische en organisatorische
-                    maatregelen om persoonsgegevens te beschermen tegen verlies, onbevoegde
-                    toegang of onrechtmatige verwerking.
-                  </li>
-                  <li>
-                    Indien voor de uitvoering van de overeenkomst derden worden ingeschakeld
-                    die persoonsgegevens verwerken, zal Louén Juristenkantoor waar nodig
-                    passende afspraken maken.
-                  </li>
-                  <li>
-                    Opdrachtgever heeft, voor zover de wet daarin voorziet, recht op inzage,
-                    correctie, verwijdering, beperking van verwerking en
-                    gegevensoverdraagbaarheid.
-                  </li>
-                  <li>
-                    Een uitgebreide toelichting op de verwerking van persoonsgegevens is
-                    opgenomen in de afzonderlijke privacyverklaring van Louén Juristenkantoor.
+                    Opdrachtgever mag deze stukken gebruiken voor het doel van de opdracht.
+                    Verveelvoudigen, openbaar maken of aan derden verstrekken voor een ander doel
+                    mag alleen met schriftelijke toestemming van Louén.
                   </li>
                 </OL>
               </Article>
 
-              <Article number={15} title="Dossierbeheer en bewaartermijnen">
+              <Article number={18} title="Privacy en persoonsgegevens">
                 <OL>
                   <li>
-                    Louén Juristenkantoor bewaart dossiers gedurende de termijn die
-                    noodzakelijk is voor een zorgvuldige dienstverlening en voor zover
-                    wettelijk vereist.
+                    Louén is verwerkingsverantwoordelijke en verwerkt persoonsgegevens volgens de
+                    Algemene verordening gegevensbescherming (AVG) en de Uitvoeringswet AVG.
                   </li>
                   <li>
-                    Na afloop van de bewaartermijn is Louén Juristenkantoor gerechtigd
-                    dossiers en de daarin opgenomen gegevens te vernietigen, tenzij een
-                    wettelijke verplichting zich daartegen verzet.
+                    Zij verwerkt persoonsgegevens voor het uitvoeren van de overeenkomst, de
+                    communicatie, de facturering en administratie, het voldoen aan wettelijke
+                    verplichtingen en het behartigen van haar gerechtvaardigde belangen. Bijzondere
+                    persoonsgegevens verwerkt zij alleen als dat nodig is voor de opdracht en
+                    daarvoor een wettelijke grondslag bestaat.
                   </li>
                   <li>
-                    Digitale dossiers kunnen worden opgeslagen bij zorgvuldig geselecteerde
-                    dienstverleners die passende beveiligingsmaatregelen treffen.
+                    Louén neemt passende technische en organisatorische maatregelen. Schakelt zij
+                    verwerkers in, dan sluit zij met hen een verwerkersovereenkomst. Louén geeft
+                    persoonsgegevens niet door buiten de Europese Economische Ruimte, behalve als
+                    de AVG dat toestaat.
                   </li>
                   <li>
-                    Op verzoek van opdrachtgever kan, voor zover wettelijk toegestaan, een
-                    afschrift van het dossier worden verstrekt. Louén Juristenkantoor kan
-                    hiervoor redelijke administratie- en kopieerkosten in rekening brengen.
+                    Opdrachtgever heeft recht op inzage, correctie, verwijdering, beperking,
+                    overdracht en bezwaar, voor zover de wet dat toekent. Een verzoek daartoe is
+                    kosteloos, behalve in de gevallen die de AVG noemt. Opdrachtgever kan ook een
+                    klacht indienen bij de Autoriteit Persoonsgegevens.
                   </li>
                   <li>
-                    Originele documenten die door opdrachtgever zijn verstrekt, worden op
-                    verzoek geretourneerd. Indien opdrachtgever deze niet binnen een redelijke
-                    termijn na afronding van de opdracht ophaalt of laat toezenden, mag Louén
-                    Juristenkantoor deze vernietigen, tenzij de wet anders voorschrijft.
+                    Louén informeert opdrachtgever zonder onredelijke vertraging over een datalek
+                    dat voor hem een hoog risico meebrengt.
+                  </li>
+                  <li>Meer informatie staat in de privacyverklaring van Louén op haar website.</li>
+                </OL>
+              </Article>
+
+              <Article number={19} title="Dossier en bewaartermijnen">
+                <OL>
+                  <li>
+                    Louén bewaart het dossier vijf (5) jaar na het einde van de opdracht. Gegevens
+                    die zij op grond van de wet langer moet bewaren, zoals de financiële
+                    administratie (zeven jaar), bewaart zij zo lang als de wet voorschrijft.
                   </li>
                   <li>
-                    Louén Juristenkantoor is niet aansprakelijk voor verlies van gegevens als
-                    gevolg van overmacht, technische storingen of omstandigheden die ondanks
-                    passende beveiligingsmaatregelen redelijkerwijs niet konden worden
-                    voorkomen.
+                    Opdrachtgever kan binnen vijf jaar na het einde van de opdracht afgifte van de
+                    stukken uit het dossier vragen (artikel 7:412 BW). Een afschrift is kosteloos,
+                    tenzij het verzoek kennelijk ongegrond of buitensporig is. Dan mag Louén
+                    redelijke kosten rekenen.
+                  </li>
+                  <li>
+                    Originele stukken van opdrachtgever geeft Louén op verzoek terug. Haalt
+                    opdrachtgever ze na afloop van de opdracht niet binnen redelijke tijd op, dan
+                    mag Louén ze, na een laatste schriftelijke waarschuwing, vernietigen.
+                  </li>
+                  <li>
+                    Louén bewaart digitale dossiers bij zorgvuldig gekozen dienstverleners die
+                    passende beveiliging bieden en vernietigt ze na de bewaartermijn, tenzij de wet
+                    iets anders voorschrijft.
                   </li>
                 </OL>
               </Article>
+
+              <Article number={20} title="Klachten">
+                <OL>
+                  <li>
+                    Heeft opdrachtgever een klacht over de dienstverlening, dan meldt hij die
+                    schriftelijk en zo snel mogelijk bij Louén via info@louenjuristen.nl.
+                  </li>
+                  <li>
+                    Louén bevestigt de klacht binnen vijf (5) werkdagen en reageert inhoudelijk
+                    binnen vier (4) weken. Kan zij die termijn niet halen, dan laat zij dat binnen
+                    die termijn weten, met de termijn waarbinnen opdrachtgever een reactie kan
+                    verwachten.
+                  </li>
+                  <li>
+                    Komen partijen er samen niet uit, dan kunnen zij het geschil voorleggen aan de
+                    bevoegde rechter (artikel 22). Partijen kunnen ook afspreken eerst een mediator
+                    in te schakelen.
+                  </li>
+                </OL>
+              </Article>
+
+              <Article number={21} title="Wijziging van de voorwaarden">
+                <OL>
+                  <li>
+                    Louén kan deze voorwaarden wijzigen. De versie die geldt op het moment dat de
+                    overeenkomst tot stand komt, blijft van toepassing op die overeenkomst.
+                  </li>
+                  <li>
+                    Voor een overeenkomst met een consument die langer duurt dan drie (3) maanden
+                    mag Louén een wijziging alleen doorvoeren als zij die ten minste dertig (30)
+                    dagen vooraf schriftelijk aankondigt, en de consument de overeenkomst voor het
+                    ingaan van de wijziging kosteloos kan opzeggen.
+                  </li>
+                </OL>
+              </Article>
+
+              <Article number={22} title="Toepasselijk recht en bevoegde rechter">
+                <OL>
+                  <li>Op de overeenkomst en deze voorwaarden is uitsluitend Nederlands recht van toepassing.</li>
+                  <li>
+                    Geschillen met een zakelijke opdrachtgever worden voorgelegd aan de bevoegde
+                    rechter van de rechtbank Rotterdam, tenzij de wet een andere rechter aanwijst.
+                  </li>
+                  <li>Geschillen met een consument worden voorgelegd aan de volgens de wet bevoegde rechter.</li>
+                </OL>
+              </Article>
+
+              <div className="pt-10">
+                <h2 className="font-display text-xl text-ink sm:text-2xl">
+                  Bijlage &ndash; Modelformulier voor herroeping
+                </h2>
+                <div className="mt-5 space-y-3 text-[0.95rem] leading-relaxed text-graphite">
+                  <p>
+                    Vul dit formulier alleen in en stuur het alleen terug als u de overeenkomst
+                    wilt herroepen.
+                  </p>
+                  <div className="rounded-2xl border border-line bg-beige/30 p-6 space-y-2">
+                    <p>Aan: Louén Juristenkantoor, Sportlaan 61, 3135 GS Vlaardingen, info@louenjuristen.nl</p>
+                    <p>
+                      Ik deel u hierbij mede dat ik mijn overeenkomst betreffende de levering van
+                      de volgende dienst herroep: &hellip;
+                    </p>
+                    <p>Gesloten op: &hellip;</p>
+                    <p>Naam consument: &hellip;</p>
+                    <p>Adres consument: &hellip;</p>
+                    <p>Handtekening (alleen bij indiening op papier): &hellip;</p>
+                    <p>Datum: &hellip;</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </Reveal>
         </div>

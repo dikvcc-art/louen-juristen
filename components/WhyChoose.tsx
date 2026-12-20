@@ -7,7 +7,11 @@ import { whyChoosePoints } from "@/lib/content";
 export default function WhyChoose() {
   return (
     <section id="waarom" className="bg-beige/50 py-24 md:py-32">
-      <SlideImageText src="/images/why-choose-desk.jpg" alt="Rustige werkplek van Louén Juristenkantoor">
+      <SlideImageText
+        src="/images/logo-wit-op-zwart.png"
+        alt="Logo van Louén Juristenkantoor"
+        aspect="aspect-square"
+      >
         <span className="eyebrow text-gold">Waarom kiezen voor Lou&eacute;n</span>
         <h2 className="mt-5 font-display text-3xl font-medium leading-[1.15] text-ink sm:text-4xl">
           Waarom kiezen voor Lou&eacute;n Juristenkantoor?
