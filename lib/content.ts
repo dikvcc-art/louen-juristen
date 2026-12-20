@@ -285,9 +285,10 @@ export const pricingClosing =
 
 // Tarieven voor particulieren: enkel uurtarief, geen pakketten.
 export const pricingParticulieren = {
-  price: "€119,79 per uur",
+  priceExcl: "€99",
+  priceIncl: "€119,79",
   description:
-    "Inclusief 21% btw. Vooraf krijg je een duidelijke prijsafspraak.",
+    "Exclusief 21% btw. Vooraf krijg je een duidelijke prijsafspraak.",
 };
 
 // Tarieven voor creators: vier vaste kaarten.

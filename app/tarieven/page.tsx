@@ -37,8 +37,14 @@ export default function TarievenPage() {
           <SectionTitle eyebrow="Voor particulieren" title="Uurtarief" align="center" />
           <Reveal delay={0.1}>
             <div className="mx-auto mt-12 max-w-xl rounded-3xl border border-line bg-beige/30 p-8 text-center md:p-10">
-              <p className="font-display text-3xl text-ink">{pricingParticulieren.price}</p>
-              <p className="mt-3 text-[0.92rem] leading-relaxed text-graphite">
+              <div className="flex items-baseline justify-center gap-2">
+                <span className="font-display text-3xl text-ink">{pricingParticulieren.priceExcl}</span>
+                <span className="text-[0.82rem] text-graphite/60">excl. btw</span>
+              </div>
+              <p className="mt-1 text-[0.82rem] text-graphite/60">
+                incl. btw: {pricingParticulieren.priceIncl}
+              </p>
+              <p className="mt-4 text-[0.92rem] leading-relaxed text-graphite">
                 {pricingParticulieren.description}
               </p>
             </div>
