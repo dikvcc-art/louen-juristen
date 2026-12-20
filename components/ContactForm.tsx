@@ -4,6 +4,7 @@ import { useState, FormEvent } from "react";
 import Link from "next/link";
 import { Send, Check } from "lucide-react";
 import Reveal from "./Reveal";
+import { socialLinks } from "@/lib/content";
 
 const fieldClasses =
   "w-full rounded-xl border border-line bg-cream px-4 py-3.5 text-[0.95rem] text-ink placeholder:text-graphite/40 outline-none transition-colors duration-300 focus:border-gold";
@@ -13,7 +14,9 @@ export default function ContactForm() {
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Nog geen backend gekoppeld — dit toont alleen een bevestiging in de interface.
+    // Nog geen e-mailbackend gekoppeld — stuur de bezoeker door naar Instagram
+    // om het bericht alsnog echt bij Louén te krijgen.
+    window.open(socialLinks.instagram, "_blank", "noopener,noreferrer");
     setSubmitted(true);
   };
 
@@ -24,9 +27,10 @@ export default function ContactForm() {
           <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gold text-cream">
             <Check size={22} strokeWidth={1.6} />
           </div>
-          <h3 className="mt-6 font-display text-2xl text-ink">Bedankt voor je bericht</h3>
+          <h3 className="mt-6 font-display text-2xl text-ink">Bijna klaar</h3>
           <p className="mt-3 max-w-sm text-[0.95rem] leading-relaxed text-graphite">
-            We nemen zo spoedig mogelijk contact met je op.
+            We hebben Instagram voor je geopend — stuur je bericht daar nog even door, zodat Louén
+              'm zo snel mogelijk ontvangt.
           </p>
         </div>
       </Reveal>
